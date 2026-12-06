@@ -32,6 +32,7 @@ from .scenarios import (
     run_batch_100,
     run_demo,
 )
+from .teaching_scenarios import load_teaching_lesson, run_teaching_lesson
 
 
 def _print_checks(report_like: dict) -> None:
@@ -109,6 +110,22 @@ def cmd_acceptance(args: argparse.Namespace) -> int:
     return 0 if all(c.get("ok") for c in report["checks"]) else 1
 
 
+def cmd_lesson(args: argparse.Namespace) -> int:
+    cfg = load_teaching_lesson(args.config) if args.config else load_teaching_lesson()
+    report = run_teaching_lesson(cfg, OUTPUT_DIR)
+    r = report["routes"]
+    print(f"真实交餐份次：{report['real_serving']['claim_count']}（候补承诺已排除）")
+    print(f"合格食谱：{report['recipe_qualified']['recipe_id']} qualified="
+          f"{report['recipe_qualified']['qualified']}")
+    print(f"选定路线：{r['chosen_route_label']}")
+    print(f"  实际课入口可领：{'、'.join(r['claimable_at_entrance'])}")
+    print(f"  停到复核完成：{'、'.join(r['halted_until_review'])}")
+    print(f"  甲班原承诺兑现：{r['legacy_honored']}")
+    _print_checks(report)
+    print(f"明细：{os.path.join(OUTPUT_DIR, 'teaching_report.json')}")
+    return 0 if all(c.get("ok") for c in report["checks"]) else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="meal_vouchers",
@@ -131,6 +148,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_acc = sub.add_parser("acceptance", help="运行最终验收班次")
     p_acc.add_argument("--config", default=None)
     p_acc.set_defaults(func=cmd_acceptance)
+
+    p_lesson = sub.add_parser(
+        "lesson", help="真实交餐复盘食谱 -> 试课输入 -> 合成食谱/试做/课件发放")
+    p_lesson.add_argument("--config", default=None)
+    p_lesson.set_defaults(func=cmd_lesson)
     return parser
 
 

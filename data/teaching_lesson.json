@@ -1,0 +1,122 @@
+{
+  "clock": "2026-12-02T18:00:00+08:00",
+  "production": {
+    "source": "acceptance_shift",
+    "production_id": "PROD-ACC-DEMO",
+    "note": "只取验收班次里真实交餐的 4 份；候补的 ACC-3 承诺不入履历"
+  },
+  "component_by_old": {
+    "OLD-A1": "ELDER_MAIN",
+    "OLD-A2": "GENERAL_SIDE",
+    "OLD-B2": "ELDER_MAIN",
+    "OLD-B1": "CHILD_NUTRITION"
+  },
+  "batches": [
+    {
+      "batch_id": "B-ELDER-01",
+      "component": "ELDER_MAIN",
+      "review_state": "verified",
+      "note": "已复核原批"
+    },
+    {
+      "batch_id": "B-SIDE-01",
+      "component": "GENERAL_SIDE",
+      "review_state": "verified",
+      "note": "已复核原批"
+    },
+    {
+      "batch_id": "B-CHILD-01",
+      "component": "CHILD_NUTRITION",
+      "review_state": "verified",
+      "note": "已复核原批"
+    },
+    {
+      "batch_id": "B-ELDER-SUB-01",
+      "component": "ELDER_MAIN",
+      "review_state": "unreviewed",
+      "supersedes": "B-ELDER-01",
+      "note": "老人软食的替代料（开课前可复核一次）"
+    },
+    {
+      "batch_id": "B-CHILD-SUB-01",
+      "component": "CHILD_NUTRITION",
+      "review_state": "unreviewed",
+      "supersedes": "B-CHILD-01",
+      "note": "儿童营养餐的替代料（开课前尚未复核，但有可核记录）"
+    }
+  ],
+  "qualified_binding": {
+    "OLD-A1": "B-ELDER-01",
+    "OLD-A2": "B-SIDE-01",
+    "OLD-B2": "B-ELDER-01",
+    "OLD-B1": "B-CHILD-01"
+  },
+  "substitute_binding": {
+    "OLD-A1": "B-ELDER-SUB-01",
+    "OLD-A2": "B-SIDE-01",
+    "OLD-B2": "B-ELDER-SUB-01",
+    "OLD-B1": "B-CHILD-SUB-01"
+  },
+  "legacy_class": "CLASS-JIA",
+  "new_class": "CLASS-LIN",
+  "lead_instructor": "INSTR-A",
+  "classes": [
+    {
+      "class_id": "CLASS-JIA",
+      "name": "甲班",
+      "committed_segments": [
+        "ELDER_MAIN",
+        "GENERAL_SIDE",
+        "CHILD_NUTRITION"
+      ],
+      "delivered_segments": [
+        "ELDER_MAIN",
+        "GENERAL_SIDE",
+        "CHILD_NUTRITION"
+      ],
+      "issued_lectureware": [
+        "甲班旧版食谱"
+      ],
+      "note": "旧菜谱使用承诺已发（四食段），须始终兑现"
+    },
+    {
+      "class_id": "CLASS-LIN",
+      "name": "邻里班",
+      "committed_segments": [
+        "ELDER_MAIN",
+        "GENERAL_SIDE",
+        "CHILD_NUTRITION"
+      ],
+      "delivered_segments": [],
+      "issued_lectureware": [],
+      "note": "接受当天实做的新版"
+    }
+  ],
+  "instructors": [
+    {
+      "instructor_id": "INSTR-A",
+      "name": "授课人 A",
+      "allowed_segments": [
+        "ELDER_MAIN",
+        "GENERAL_SIDE",
+        "CHILD_NUTRITION"
+      ],
+      "lectureware_segments": [
+        "ELDER_MAIN",
+        "GENERAL_SIDE",
+        "CHILD_NUTRITION"
+      ],
+      "note": "配方使用范围与课件发放范围初始为全部三食段"
+    }
+  ],
+  "trial_quota": {
+    "CLASS-LIN": 6,
+    "CLASS-JIA": 2
+  },
+  "pre_class_review": [
+    "B-ELDER-SUB-01"
+  ],
+  "reviewable_later": [
+    "B-CHILD-SUB-01"
+  ]
+}

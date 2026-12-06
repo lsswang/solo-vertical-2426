@@ -209,17 +209,38 @@ def assign_lots_to_banquets(cred: NewVoucher, shop: CharityShop
 
     纯试算、不写台账，但用本地试算餐位表逐份扣减，保证同一张券内多份分配
     不会超额；任一一份无法安置则抛错，调用方据此把整券登记为待补（原子受理）。
-    受限份只有唯一选项；通用份在已登记宴席中选试算剩余餐位最充裕者，结果确定。
+
+    分配顺序与来次无关：先安置“当前可选宴席最少”的分份（受限份通常只有唯一
+    选项，优先占住它唯一可用的餐位），再安置通用份；并列按分份序号稳定排序。
+    这样同样的两份合法餐，不论通用份排在先还是在后，都能分别交餐——来次
+    不会因为一个通用份先抢走受限份唯一可用的餐位而让整券待补。
+    具体宴席的选择仍确定：试算剩余餐位多者优先，并列按 code 字典序。
     """
     trial_seats = dict(shop.seats_remaining)
-    assignment: list[str] = []
+
+    def available(banquet_code: str) -> bool:
+        return trial_seats.get(banquet_code, 0) > 0
+
+    # 一次遍历校验并计算每个分份“当前有餐位”的相容宴席数；越少者越先安置。
     for lot in cred.lots:
         if lot.consumed:
             raise VoucherError(f"分份 {lot.lot_id} 已交餐")
-        allowed = [code for code in shop.banquets if lot.allows(code)]
-        if not allowed:
+        if not [code for code in shop.banquets if lot.allows(code)]:
             raise VoucherError(
                 f"分份 {lot.lot_id} 用途 {lot.scope} 在店里没有对应宴席种类")
+    order = sorted(
+        range(len(cred.lots)),
+        key=lambda i: (
+            sum(1 for code in shop.banquets
+                if cred.lots[i].allows(code) and available(code)),
+            cred.lots[i].seq,
+        ),
+    )
+
+    assignment: list[str] = [""] * len(cred.lots)
+    for i in order:
+        lot = cred.lots[i]
+        allowed = [code for code in shop.banquets if lot.allows(code)]
         with_seats = [c for c in allowed if trial_seats.get(c, 0) > 0]
         if not with_seats:
             raise VoucherError(
@@ -227,7 +248,7 @@ def assign_lots_to_banquets(cred: NewVoucher, shop: CharityShop
         # 确定性：试算剩余餐位多者优先，并列按 code 字典序。
         chosen = sorted(with_seats,
                         key=lambda c: (-trial_seats[c], c))[0]
-        assignment.append(chosen)
+        assignment[i] = chosen
         trial_seats[chosen] -= 1
     return assignment
 

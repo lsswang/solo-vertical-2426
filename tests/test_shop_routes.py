@@ -166,5 +166,57 @@ class TestSplitRoute(unittest.TestCase):
             shop.reissue_split(nv.new_no, "D")
 
 
+class TestIntakeOrderIndependence(unittest.TestCase):
+    """两份合法餐在同一来次下，不论通用份排在先还是在后，都应分别真实交餐。
+
+    回归自 known_issues/table_order.py：旧分配器按分份序号贪心，通用份排在先时
+    会先占走受限份唯一可用的餐位，令受限份无法交餐。分配器现按“可选宴席最少者
+    先安置”，来次不再影响结果。
+    """
+
+    CLOCK = "2026-12-02T20:00:00+08:00"
+    ELDER = "ELDER"
+    COMMUNITY = "NEIGHBORHOOD_NEW"
+
+    def _serve(self, order, seats):
+        from meal_vouchers import ConversionWindow
+        from meal_vouchers.engine import run_split_batch
+        window = ConversionWindow(clock=self.CLOCK)
+        shop = CharityShop(clock=self.CLOCK)
+        for donation, scope, old_no in (
+            ("OLDER-DONATION", self.ELDER, "OLDER-MEAL"),
+            ("OPEN-DONATION", "ALL", "OPEN-MEAL"),
+        ):
+            window.register_donation_dict({"donation_id": donation, "scope": scope})
+            window.register_old_voucher_dict(
+                {"old_no": old_no, "holder_id": "HOLDER", "donation_id": donation})
+        for code, name in seats:
+            shop.register_banquet(code, name, 1)
+        issued = window.convert(
+            ExchangeConfirmation("CONFIRM", order, "HOLDER"))
+        result, = run_split_batch(shop, [issued])
+        return shop, result
+
+    def test_restricted_then_general_is_an_ordinary_serving(self):
+        shop, result = self._serve(
+            ("OLDER-MEAL", "OPEN-MEAL"),
+            [(self.ELDER, "Older guests"), (self.COMMUNITY, "Neighborhood guests")])
+        self.assertEqual(
+            {(c.source_old_no, c.banquet_code) for c in result.claims},
+            {("OLDER-MEAL", self.ELDER), ("OPEN-MEAL", self.COMMUNITY)})
+        self.assertEqual(result.disposition, "真实交餐")
+        self.assertEqual(shop.seats_remaining, {self.ELDER: 0, self.COMMUNITY: 0})
+
+    def test_general_then_restricted_serves_the_same_two_portions(self):
+        shop, result = self._serve(
+            ("OPEN-MEAL", "OLDER-MEAL"),
+            [(self.ELDER, "Older guests"), (self.COMMUNITY, "Neighborhood guests")])
+        self.assertEqual(
+            {(c.source_old_no, c.banquet_code) for c in result.claims},
+            {("OLDER-MEAL", self.ELDER), ("OPEN-MEAL", self.COMMUNITY)})
+        self.assertEqual(result.disposition, "真实交餐")
+        self.assertEqual(shop.seats_remaining, {self.ELDER: 0, self.COMMUNITY: 0})
+
+
 if __name__ == "__main__":
     unittest.main()

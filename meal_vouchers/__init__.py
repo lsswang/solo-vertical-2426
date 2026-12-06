@@ -35,6 +35,36 @@ from .model import (
     VoucherError,
 )
 from .shop import CharityShop, SplitDevice
+from .recipe import (
+    BatchRegistry,
+    IngredientBatch,
+    RecipeHistory,
+    PortionUse,
+    TrialClassInputRecord,
+    build_recipe_history,
+    sign_trial_class_input,
+    verify_trial_class_input,
+    VERIFIED as BATCH_VERIFIED,
+    UNREVIEWED as BATCH_UNREVIEWED,
+    QUARANTINED as BATCH_QUARANTINED,
+)
+from .teaching import (
+    ClassCommitment,
+    InstructorLicense,
+    TeachingDesk,
+    SyntheticRecipe,
+    TrialResult,
+    LecturewareIssuance,
+    TeachingError,
+    RecordInvalidError,
+    QuotaExhaustedError,
+    NoEligibleSegmentsError,
+)
+from .teaching_scenarios import (
+    DEFAULT_TEACHING_LESSON,
+    load_teaching_lesson,
+    run_teaching_lesson,
+)
 
 __version__ = "1.0.0"
 
@@ -48,4 +78,12 @@ __all__ = [
     "ExchangeConfirmation", "NewVoucher", "OldVoucher", "PendingRecord",
     "PortionLot", "ReissueRecord", "Route", "SCOPE_ALL", "TableOrder",
     "VoucherError", "__version__",
+    # 复盘食谱 / 教学台
+    "BatchRegistry", "IngredientBatch", "RecipeHistory", "PortionUse",
+    "TrialClassInputRecord", "build_recipe_history", "sign_trial_class_input",
+    "verify_trial_class_input", "BATCH_VERIFIED", "BATCH_UNREVIEWED",
+    "BATCH_QUARANTINED", "ClassCommitment", "InstructorLicense", "TeachingDesk",
+    "SyntheticRecipe", "TrialResult", "LecturewareIssuance", "TeachingError",
+    "RecordInvalidError", "QuotaExhaustedError", "NoEligibleSegmentsError",
+    "DEFAULT_TEACHING_LESSON", "load_teaching_lesson", "run_teaching_lesson",
 ]

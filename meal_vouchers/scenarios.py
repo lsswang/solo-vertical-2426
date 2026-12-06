@@ -408,7 +408,9 @@ def load_acceptance_config(path: str | None = None) -> dict[str, Any]:
 
 
 def run_acceptance_shift(config: dict[str, Any] | None = None,
-                         out_dir: str = OUTPUT_DIR) -> dict[str, Any]:
+                         out_dir: str = OUTPUT_DIR,
+                         keep_shop: bool = False
+                         ) -> Any:
     cfg = config or load_acceptance_config()
     clock = cfg.get("clock", CLOCK)
     os.makedirs(out_dir, exist_ok=True)
@@ -557,6 +559,8 @@ def run_acceptance_shift(config: dict[str, Any] | None = None,
         "shop_ledger_path": shop_path,
     }
     write_json(os.path.join(out_dir, "acceptance_report.json"), report)
+    if keep_shop:
+        return shop
     return report
 
 
@@ -673,8 +677,13 @@ def run_demo(out_dir: str = OUTPUT_DIR) -> dict[str, Any]:
     acceptance = run_acceptance_shift(out_dir=out_dir)
     batch = run_batch_100(out_dir=out_dir)
 
+    # 教学厨房链路（延迟导入避免与 teaching_scenarios 的循环依赖）。
+    from .teaching_scenarios import run_teaching_lesson
+    teaching = run_teaching_lesson(out_dir=out_dir)
+
     all_checks = (narrative["checks"] + route_w["checks"]
-                  + acceptance["checks"] + batch["anti_reuse_checks"])
+                  + acceptance["checks"] + batch["anti_reuse_checks"]
+                  + teaching["checks"])
     passed = sum(1 for c in all_checks if c.get("ok"))
 
     rules = [
@@ -692,6 +701,7 @@ def run_demo(out_dir: str = OUTPUT_DIR) -> dict[str, Any]:
     sections = narrative["sections"] + route_w["sections"]
     sections.append(_acceptance_section(acceptance))
     sections.append(_batch_section(batch))
+    sections.extend(teaching.get("sections", []))
 
     conclusions = [
         f"全部自动核验项 {passed}/{len(all_checks)} 通过。",
@@ -704,6 +714,11 @@ def run_demo(out_dir: str = OUTPUT_DIR) -> dict[str, Any]:
         f"一百张旧券 -> {batch['转换后新券数']} 张两份新券，旧号全部用讫；"
         f"分份路线下公益店可完整收下 {batch['split_route_summary']['可收下并交餐']} 张，"
         f"整券路线下可签收 {batch['whole_route_summary']['可收下并交餐']} 张；明细见 output/batch_report.json。",
+        f"教学厨房：菜谱履历仅取真实交餐 {teaching['real_serving']['claim_count']} 份"
+        f"（候补 {len(teaching['real_serving']['excluded_promises'])} 张承诺不入账）；"
+        f"合格食谱试做可发；换替代料/缩减许可后试做与发课件结果不同；"
+        f"选定路线二，实际课入口可领 {'、'.join(teaching['routes']['claimable_at_entrance'])}，"
+        f"停到复核 {'、'.join(teaching['routes']['halted_until_review'])}；甲班原承诺兑现。",
     ]
 
     report = {
@@ -723,6 +738,16 @@ def run_demo(out_dir: str = OUTPUT_DIR) -> dict[str, Any]:
         "batch_summary": {
             "旧券": batch["旧券总数"], "新券": batch["转换后新券数"],
             "split": batch["split_route_summary"], "whole": batch["whole_route_summary"],
+        },
+        "teaching_summary": {
+            "real_serving_claims": teaching["real_serving"]["claim_count"],
+            "excluded_promises": teaching["real_serving"]["excluded_promises"],
+            "qualified_recipe": teaching["recipe_qualified"]["recipe_id"],
+            "chosen_route": teaching["routes"]["chosen_route"],
+            "claimable_at_entrance": teaching["routes"]["claimable_at_entrance"],
+            "halted_until_review": teaching["routes"]["halted_until_review"],
+            "legacy_honored": teaching["routes"]["legacy_honored"],
+            "quota": teaching["quota_query"],
         },
     }
     write_json(os.path.join(out_dir, "demo_report.json"), report)

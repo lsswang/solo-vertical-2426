@@ -1,0 +1,2837 @@
+{
+  "title": "教学厨房 · 真实交餐复盘食谱 -> 试课输入 -> 合成食谱/试做/课件",
+  "clock": "2026-12-02T18:00:00+08:00",
+  "config": {
+    "clock": "2026-12-02T18:00:00+08:00",
+    "production": {
+      "source": "acceptance_shift",
+      "production_id": "PROD-ACC-DEMO",
+      "note": "只取验收班次里真实交餐的 4 份；候补的 ACC-3 承诺不入履历"
+    },
+    "component_by_old": {
+      "OLD-A1": "ELDER_MAIN",
+      "OLD-A2": "GENERAL_SIDE",
+      "OLD-B2": "ELDER_MAIN",
+      "OLD-B1": "CHILD_NUTRITION"
+    },
+    "batches": [
+      {
+        "batch_id": "B-ELDER-01",
+        "component": "ELDER_MAIN",
+        "review_state": "verified",
+        "note": "已复核原批"
+      },
+      {
+        "batch_id": "B-SIDE-01",
+        "component": "GENERAL_SIDE",
+        "review_state": "verified",
+        "note": "已复核原批"
+      },
+      {
+        "batch_id": "B-CHILD-01",
+        "component": "CHILD_NUTRITION",
+        "review_state": "verified",
+        "note": "已复核原批"
+      },
+      {
+        "batch_id": "B-ELDER-SUB-01",
+        "component": "ELDER_MAIN",
+        "review_state": "unreviewed",
+        "supersedes": "B-ELDER-01",
+        "note": "老人软食的替代料（开课前可复核一次）"
+      },
+      {
+        "batch_id": "B-CHILD-SUB-01",
+        "component": "CHILD_NUTRITION",
+        "review_state": "unreviewed",
+        "supersedes": "B-CHILD-01",
+        "note": "儿童营养餐的替代料（开课前尚未复核，但有可核记录）"
+      }
+    ],
+    "qualified_binding": {
+      "OLD-A1": "B-ELDER-01",
+      "OLD-A2": "B-SIDE-01",
+      "OLD-B2": "B-ELDER-01",
+      "OLD-B1": "B-CHILD-01"
+    },
+    "substitute_binding": {
+      "OLD-A1": "B-ELDER-SUB-01",
+      "OLD-A2": "B-SIDE-01",
+      "OLD-B2": "B-ELDER-SUB-01",
+      "OLD-B1": "B-CHILD-SUB-01"
+    },
+    "legacy_class": "CLASS-JIA",
+    "new_class": "CLASS-LIN",
+    "lead_instructor": "INSTR-A",
+    "classes": [
+      {
+        "class_id": "CLASS-JIA",
+        "name": "甲班",
+        "committed_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "delivered_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "issued_lectureware": [
+          "甲班旧版食谱"
+        ],
+        "note": "旧菜谱使用承诺已发（四食段），须始终兑现"
+      },
+      {
+        "class_id": "CLASS-LIN",
+        "name": "邻里班",
+        "committed_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "delivered_segments": [],
+        "issued_lectureware": [],
+        "note": "接受当天实做的新版"
+      }
+    ],
+    "instructors": [
+      {
+        "instructor_id": "INSTR-A",
+        "name": "授课人 A",
+        "allowed_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "lectureware_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "note": "配方使用范围与课件发放范围初始为全部三食段"
+      }
+    ],
+    "trial_quota": {
+      "CLASS-LIN": 6,
+      "CLASS-JIA": 2
+    },
+    "pre_class_review": [
+      "B-ELDER-SUB-01"
+    ],
+    "reviewable_later": [
+      "B-CHILD-SUB-01"
+    ]
+  },
+  "component_names": {
+    "ELDER_MAIN": "老人软食",
+    "GENERAL_SIDE": "通用杂粮饭",
+    "CHILD_NUTRITION": "儿童营养餐"
+  },
+  "real_serving": {
+    "source": "acceptance_shift",
+    "claim_count": 4,
+    "claims": [
+      {
+        "claim_id": "CLM-00001",
+        "at": "2026-12-02T12:00:00+08:00",
+        "shop_id": "GY-ACCEPT-01",
+        "banquet_code": "ELDER",
+        "banquet_name": "老人餐",
+        "order_id": "T-ACC-E1",
+        "credential_no": "NV-ACC-0001",
+        "lot_id": "NV-ACC-0001#P1",
+        "source_old_no": "OLD-A1",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "route": "whole",
+        "device_id": "WHOLE-READER"
+      },
+      {
+        "claim_id": "CLM-00002",
+        "at": "2026-12-02T12:00:00+08:00",
+        "shop_id": "GY-ACCEPT-01",
+        "banquet_code": "ELDER",
+        "banquet_name": "老人餐",
+        "order_id": "T-ACC-E1",
+        "credential_no": "NV-ACC-0001",
+        "lot_id": "NV-ACC-0001#P2",
+        "source_old_no": "OLD-A2",
+        "donation_id": "D-ALL",
+        "scope": "ALL",
+        "route": "whole",
+        "device_id": "WHOLE-READER"
+      },
+      {
+        "claim_id": "CLM-00003",
+        "at": "2026-12-02T12:00:00+08:00",
+        "shop_id": "GY-ACCEPT-01",
+        "banquet_code": "ELDER",
+        "banquet_name": "老人餐",
+        "order_id": "T-ACC-E2",
+        "credential_no": "NV-ACC-0002-S2",
+        "lot_id": "NV-ACC-0002#P2",
+        "source_old_no": "OLD-B2",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "route": "whole",
+        "device_id": "WHOLE-READER"
+      },
+      {
+        "claim_id": "CLM-00004",
+        "at": "2026-12-02T12:00:00+08:00",
+        "shop_id": "GY-ACCEPT-01",
+        "banquet_code": "CHILDREN",
+        "banquet_name": "儿童餐",
+        "order_id": "T-ACC-C1",
+        "credential_no": "NV-ACC-0002-S1",
+        "lot_id": "NV-ACC-0002#P1",
+        "source_old_no": "OLD-B1",
+        "donation_id": "D-CHILD-2026",
+        "scope": "CHILDREN",
+        "route": "whole",
+        "device_id": "WHOLE-READER"
+      }
+    ],
+    "excluded_promises": [
+      "OLD-C1",
+      "OLD-C2"
+    ]
+  },
+  "qualified_history": {
+    "production_id": "PROD-ACC-DEMO",
+    "portion_count": 4,
+    "components": [
+      "CHILD_NUTRITION",
+      "ELDER_MAIN",
+      "GENERAL_SIDE"
+    ],
+    "actual_batches": [
+      "B-CHILD-01",
+      "B-ELDER-01",
+      "B-SIDE-01"
+    ],
+    "substituted_components": [],
+    "unreviewed_batches": [],
+    "qualified": true,
+    "uses": [
+      {
+        "lot_id": "NV-ACC-0001#P1",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A1",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0001#P2",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A2",
+        "donation_id": "D-ALL",
+        "scope": "ALL",
+        "component": "GENERAL_SIDE",
+        "actual_batch_id": "B-SIDE-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P2",
+        "order_id": "T-ACC-E2",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0002-S2",
+        "source_old_no": "OLD-B2",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P1",
+        "order_id": "T-ACC-C1",
+        "banquet_code": "CHILDREN",
+        "credential_no": "NV-ACC-0002-S1",
+        "source_old_no": "OLD-B1",
+        "donation_id": "D-CHILD-2026",
+        "scope": "CHILDREN",
+        "component": "CHILD_NUTRITION",
+        "actual_batch_id": "B-CHILD-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      }
+    ]
+  },
+  "trial_class_input_record": {
+    "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+    "production_id": "PROD-ACC-DEMO",
+    "class_id": "CLASS-LIN",
+    "portion_count": 4,
+    "signed_by": "SHOP-CLERK",
+    "signed_at": "2026-12-02T18:00:00+08:00",
+    "actual_batches": [
+      "B-CHILD-01",
+      "B-ELDER-01",
+      "B-SIDE-01"
+    ],
+    "substituted_components": [],
+    "digest": "d6b5d68c62906e710eefcfec9ad639a3973485519f9f62adecb27db0fb93f73a",
+    "uses": [
+      {
+        "lot_id": "NV-ACC-0001#P1",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A1",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0001#P2",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A2",
+        "donation_id": "D-ALL",
+        "scope": "ALL",
+        "component": "GENERAL_SIDE",
+        "actual_batch_id": "B-SIDE-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P2",
+        "order_id": "T-ACC-E2",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0002-S2",
+        "source_old_no": "OLD-B2",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P1",
+        "order_id": "T-ACC-C1",
+        "banquet_code": "CHILDREN",
+        "credential_no": "NV-ACC-0002-S1",
+        "source_old_no": "OLD-B1",
+        "donation_id": "D-CHILD-2026",
+        "scope": "CHILDREN",
+        "component": "CHILD_NUTRITION",
+        "actual_batch_id": "B-CHILD-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      }
+    ]
+  },
+  "substitute_history": {
+    "production_id": "PROD-ACC-DEMO",
+    "portion_count": 4,
+    "components": [
+      "CHILD_NUTRITION",
+      "ELDER_MAIN",
+      "GENERAL_SIDE"
+    ],
+    "actual_batches": [
+      "B-CHILD-SUB-01",
+      "B-ELDER-SUB-01",
+      "B-SIDE-01"
+    ],
+    "substituted_components": [
+      {
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-SUB-01",
+        "substituted_for": "B-ELDER-01",
+        "source_old_no": "OLD-A1"
+      },
+      {
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-SUB-01",
+        "substituted_for": "B-ELDER-01",
+        "source_old_no": "OLD-B2"
+      },
+      {
+        "component": "CHILD_NUTRITION",
+        "actual_batch_id": "B-CHILD-SUB-01",
+        "substituted_for": "B-CHILD-01",
+        "source_old_no": "OLD-B1"
+      }
+    ],
+    "unreviewed_batches": [
+      "B-CHILD-SUB-01",
+      "B-ELDER-SUB-01"
+    ],
+    "qualified": false,
+    "uses": [
+      {
+        "lot_id": "NV-ACC-0001#P1",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A1",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-SUB-01",
+        "substituted_for": "B-ELDER-01",
+        "review_state": "unreviewed",
+        "review_label": "未复核"
+      },
+      {
+        "lot_id": "NV-ACC-0001#P2",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A2",
+        "donation_id": "D-ALL",
+        "scope": "ALL",
+        "component": "GENERAL_SIDE",
+        "actual_batch_id": "B-SIDE-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P2",
+        "order_id": "T-ACC-E2",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0002-S2",
+        "source_old_no": "OLD-B2",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-SUB-01",
+        "substituted_for": "B-ELDER-01",
+        "review_state": "unreviewed",
+        "review_label": "未复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P1",
+        "order_id": "T-ACC-C1",
+        "banquet_code": "CHILDREN",
+        "credential_no": "NV-ACC-0002-S1",
+        "source_old_no": "OLD-B1",
+        "donation_id": "D-CHILD-2026",
+        "scope": "CHILDREN",
+        "component": "CHILD_NUTRITION",
+        "actual_batch_id": "B-CHILD-SUB-01",
+        "substituted_for": "B-CHILD-01",
+        "review_state": "unreviewed",
+        "review_label": "未复核"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "菜谱履历仅来自真实交餐，候补承诺不入账",
+      "ok": true,
+      "detail": {
+        "real_claims": 4,
+        "history_portions": 4,
+        "history_old_nos": [
+          "OLD-A1",
+          "OLD-A2",
+          "OLD-B1",
+          "OLD-B2"
+        ],
+        "excluded_promises": [
+          "OLD-C1",
+          "OLD-C2"
+        ],
+        "claims": [
+          "CLM-00001",
+          "CLM-00002",
+          "CLM-00003",
+          "CLM-00004"
+        ]
+      }
+    },
+    {
+      "name": "换发链补绑定：换发子券的真实交餐仍正确归到来源旧号",
+      "ok": true,
+      "detail": {
+        "reissued_credentials": [
+          "NV-ACC-0002-S1",
+          "NV-ACC-0002-S2"
+        ],
+        "bound_old_nos": [
+          "OLD-A1",
+          "OLD-A2",
+          "OLD-B1",
+          "OLD-B2"
+        ]
+      }
+    },
+    {
+      "name": "合格食谱：全食段课件已发",
+      "ok": true,
+      "detail": {
+        "recipe": {
+          "recipe_id": "SYN-0001",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "portion_count": 4,
+          "actual_batches": [
+            "B-CHILD-01",
+            "B-ELDER-01",
+            "B-SIDE-01"
+          ],
+          "qualified": true,
+          "trial_id": "TRY-0001",
+          "at": "2026-12-02T18:00:00+08:00",
+          "uses": [
+            {
+              "lot_id": "NV-ACC-0001#P1",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A1",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0001#P2",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A2",
+              "donation_id": "D-ALL",
+              "scope": "ALL",
+              "component": "GENERAL_SIDE",
+              "actual_batch_id": "B-SIDE-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P2",
+              "order_id": "T-ACC-E2",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0002-S2",
+              "source_old_no": "OLD-B2",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P1",
+              "order_id": "T-ACC-C1",
+              "banquet_code": "CHILDREN",
+              "credential_no": "NV-ACC-0002-S1",
+              "source_old_no": "OLD-B1",
+              "donation_id": "D-CHILD-2026",
+              "scope": "CHILDREN",
+              "component": "CHILD_NUTRITION",
+              "actual_batch_id": "B-CHILD-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            }
+          ]
+        },
+        "decisions": [
+          {
+            "segment": "CHILD_NUTRITION",
+            "issued": true,
+            "hold_reason": null,
+            "hold_text": "",
+            "actual_batches": [
+              "B-CHILD-01"
+            ],
+            "unreviewed_batches": [],
+            "issuance_id": "LWN-0001"
+          },
+          {
+            "segment": "ELDER_MAIN",
+            "issued": true,
+            "hold_reason": null,
+            "hold_text": "",
+            "actual_batches": [
+              "B-ELDER-01"
+            ],
+            "unreviewed_batches": [],
+            "issuance_id": "LWN-0002"
+          },
+          {
+            "segment": "GENERAL_SIDE",
+            "issued": true,
+            "hold_reason": null,
+            "hold_text": "",
+            "actual_batches": [
+              "B-SIDE-01"
+            ],
+            "unreviewed_batches": [],
+            "issuance_id": "LWN-0003"
+          }
+        ]
+      }
+    },
+    {
+      "name": "换用替代料（权限固定）：试做成功但未复核食段课件停发",
+      "ok": true,
+      "detail": {
+        "recipe": {
+          "recipe_id": "SYN-0002",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "portion_count": 4,
+          "actual_batches": [
+            "B-CHILD-SUB-01",
+            "B-ELDER-SUB-01",
+            "B-SIDE-01"
+          ],
+          "qualified": false,
+          "trial_id": "TRY-0002",
+          "at": "2026-12-02T18:00:00+08:00",
+          "uses": [
+            {
+              "lot_id": "NV-ACC-0001#P1",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A1",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-SUB-01",
+              "substituted_for": "B-ELDER-01",
+              "review_state": "unreviewed",
+              "review_label": "未复核"
+            },
+            {
+              "lot_id": "NV-ACC-0001#P2",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A2",
+              "donation_id": "D-ALL",
+              "scope": "ALL",
+              "component": "GENERAL_SIDE",
+              "actual_batch_id": "B-SIDE-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P2",
+              "order_id": "T-ACC-E2",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0002-S2",
+              "source_old_no": "OLD-B2",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-SUB-01",
+              "substituted_for": "B-ELDER-01",
+              "review_state": "unreviewed",
+              "review_label": "未复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P1",
+              "order_id": "T-ACC-C1",
+              "banquet_code": "CHILDREN",
+              "credential_no": "NV-ACC-0002-S1",
+              "source_old_no": "OLD-B1",
+              "donation_id": "D-CHILD-2026",
+              "scope": "CHILDREN",
+              "component": "CHILD_NUTRITION",
+              "actual_batch_id": "B-CHILD-SUB-01",
+              "substituted_for": "B-CHILD-01",
+              "review_state": "unreviewed",
+              "review_label": "未复核"
+            }
+          ]
+        },
+        "trial_report": {
+          "class_id": "CLASS-LIN",
+          "quota": 6,
+          "used": 2,
+          "remaining": 4,
+          "results": [
+            {
+              "trial_id": "TRY-0001",
+              "class_id": "CLASS-LIN",
+              "instructor_id": "INSTR-A",
+              "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+              "production_id": "PROD-ACC-DEMO",
+              "segments": [
+                "CHILD_NUTRITION",
+                "ELDER_MAIN",
+                "GENERAL_SIDE"
+              ],
+              "actual_batches": [
+                "B-CHILD-01",
+                "B-ELDER-01",
+                "B-SIDE-01"
+              ],
+              "qualified": true,
+              "at": "2026-12-02T18:00:00+08:00"
+            },
+            {
+              "trial_id": "TRY-0002",
+              "class_id": "CLASS-LIN",
+              "instructor_id": "INSTR-A",
+              "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+              "production_id": "PROD-ACC-DEMO",
+              "segments": [
+                "CHILD_NUTRITION",
+                "ELDER_MAIN",
+                "GENERAL_SIDE"
+              ],
+              "actual_batches": [
+                "B-CHILD-SUB-01",
+                "B-ELDER-SUB-01",
+                "B-SIDE-01"
+              ],
+              "qualified": false,
+              "at": "2026-12-02T18:00:00+08:00"
+            }
+          ]
+        },
+        "decisions": [
+          {
+            "segment": "CHILD_NUTRITION",
+            "issued": false,
+            "hold_reason": "BATCH_UNREVIEWED",
+            "hold_text": "实际原料批未复核，停到复核完成",
+            "actual_batches": [
+              "B-CHILD-SUB-01"
+            ],
+            "unreviewed_batches": [
+              "B-CHILD-SUB-01"
+            ]
+          },
+          {
+            "segment": "ELDER_MAIN",
+            "issued": false,
+            "hold_reason": "BATCH_UNREVIEWED",
+            "hold_text": "实际原料批未复核，停到复核完成",
+            "actual_batches": [
+              "B-ELDER-SUB-01"
+            ],
+            "unreviewed_batches": [
+              "B-ELDER-SUB-01"
+            ]
+          },
+          {
+            "segment": "GENERAL_SIDE",
+            "issued": true,
+            "hold_reason": null,
+            "hold_text": "",
+            "actual_batches": [
+              "B-SIDE-01"
+            ],
+            "unreviewed_batches": [],
+            "issuance_id": "LWN-0004"
+          }
+        ]
+      }
+    },
+    {
+      "name": "合格履历 + 缩减授课许可：被缩减食段课件现场查为未发",
+      "ok": true,
+      "detail": {
+        "recipe": {
+          "recipe_id": "SYN-0003",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "portion_count": 4,
+          "actual_batches": [
+            "B-CHILD-01",
+            "B-ELDER-01",
+            "B-SIDE-01"
+          ],
+          "qualified": true,
+          "trial_id": "TRY-0003",
+          "at": "2026-12-02T18:00:00+08:00",
+          "uses": [
+            {
+              "lot_id": "NV-ACC-0001#P1",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A1",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0001#P2",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A2",
+              "donation_id": "D-ALL",
+              "scope": "ALL",
+              "component": "GENERAL_SIDE",
+              "actual_batch_id": "B-SIDE-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P2",
+              "order_id": "T-ACC-E2",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0002-S2",
+              "source_old_no": "OLD-B2",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P1",
+              "order_id": "T-ACC-C1",
+              "banquet_code": "CHILDREN",
+              "credential_no": "NV-ACC-0002-S1",
+              "source_old_no": "OLD-B1",
+              "donation_id": "D-CHILD-2026",
+              "scope": "CHILDREN",
+              "component": "CHILD_NUTRITION",
+              "actual_batch_id": "B-CHILD-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            }
+          ]
+        },
+        "query": {
+          "recipe_id": "SYN-0003",
+          "class_id": "CLASS-LIN",
+          "qualified": true,
+          "point": "实际课入口",
+          "segments": [
+            {
+              "segment": "CHILD_NUTRITION",
+              "issued": false,
+              "hold_reason": "LICENSE_RESTRICTED",
+              "hold_text": "授课人许可未覆盖该食段",
+              "actual_batches": [
+                "B-CHILD-01"
+              ],
+              "unreviewed_batches": [],
+              "picked_up": false
+            },
+            {
+              "segment": "ELDER_MAIN",
+              "issued": true,
+              "hold_reason": null,
+              "hold_text": "",
+              "actual_batches": [
+                "B-ELDER-01"
+              ],
+              "unreviewed_batches": [],
+              "picked_up": true
+            },
+            {
+              "segment": "GENERAL_SIDE",
+              "issued": true,
+              "hold_reason": null,
+              "hold_text": "",
+              "actual_batches": [
+                "B-SIDE-01"
+              ],
+              "unreviewed_batches": [],
+              "picked_up": true
+            }
+          ],
+          "issued_segments": [
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "held_segments": [
+            "CHILD_NUTRITION"
+          ]
+        }
+      }
+    },
+    {
+      "name": "路线一（整份复做，未选）：有未复核食段 -> 不新增整份许可，甲班旧承诺仍兑现",
+      "ok": true,
+      "detail": {
+        "halted_segments": [
+          "CHILD_NUTRITION"
+        ],
+        "legacy_honored": true
+      }
+    },
+    {
+      "name": "路线二（选定，按独立食段）：已复核食段新读者可领，未复核食段停到复核",
+      "ok": true,
+      "detail": {
+        "recipe": {
+          "recipe_id": "SYN-0004",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "portion_count": 4,
+          "actual_batches": [
+            "B-CHILD-SUB-01",
+            "B-ELDER-SUB-01",
+            "B-SIDE-01"
+          ],
+          "qualified": false,
+          "trial_id": "TRY-0004",
+          "at": "2026-12-02T18:00:00+08:00",
+          "uses": [
+            {
+              "lot_id": "NV-ACC-0001#P1",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A1",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-SUB-01",
+              "substituted_for": "B-ELDER-01",
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0001#P2",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A2",
+              "donation_id": "D-ALL",
+              "scope": "ALL",
+              "component": "GENERAL_SIDE",
+              "actual_batch_id": "B-SIDE-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P2",
+              "order_id": "T-ACC-E2",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0002-S2",
+              "source_old_no": "OLD-B2",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-SUB-01",
+              "substituted_for": "B-ELDER-01",
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P1",
+              "order_id": "T-ACC-C1",
+              "banquet_code": "CHILDREN",
+              "credential_no": "NV-ACC-0002-S1",
+              "source_old_no": "OLD-B1",
+              "donation_id": "D-CHILD-2026",
+              "scope": "CHILDREN",
+              "component": "CHILD_NUTRITION",
+              "actual_batch_id": "B-CHILD-SUB-01",
+              "substituted_for": "B-CHILD-01",
+              "review_state": "unreviewed",
+              "review_label": "未复核"
+            }
+          ]
+        },
+        "claimable": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "halted": [
+          "CHILD_NUTRITION"
+        ],
+        "decisions": [
+          {
+            "segment": "CHILD_NUTRITION",
+            "issued": false,
+            "hold_reason": "BATCH_UNREVIEWED",
+            "hold_text": "实际原料批未复核，停到复核完成",
+            "actual_batches": [
+              "B-CHILD-SUB-01"
+            ],
+            "unreviewed_batches": [
+              "B-CHILD-SUB-01"
+            ]
+          },
+          {
+            "segment": "ELDER_MAIN",
+            "issued": true,
+            "hold_reason": null,
+            "hold_text": "",
+            "actual_batches": [
+              "B-ELDER-SUB-01"
+            ],
+            "unreviewed_batches": [],
+            "issuance_id": "LWN-0007"
+          },
+          {
+            "segment": "GENERAL_SIDE",
+            "issued": true,
+            "hold_reason": null,
+            "hold_text": "",
+            "actual_batches": [
+              "B-SIDE-01"
+            ],
+            "unreviewed_batches": [],
+            "issuance_id": "LWN-0008"
+          }
+        ],
+        "legacy_honored": true
+      }
+    },
+    {
+      "name": "复核完成后：儿童营养餐课件恢复可领（有条件停发）",
+      "ok": true,
+      "detail": {
+        "recipe": {
+          "recipe_id": "SYN-0005",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "portion_count": 4,
+          "actual_batches": [
+            "B-CHILD-SUB-01",
+            "B-ELDER-SUB-01",
+            "B-SIDE-01"
+          ],
+          "qualified": true,
+          "trial_id": "TRY-0005",
+          "at": "2026-12-02T18:00:00+08:00",
+          "uses": [
+            {
+              "lot_id": "NV-ACC-0001#P1",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A1",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-SUB-01",
+              "substituted_for": "B-ELDER-01",
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0001#P2",
+              "order_id": "T-ACC-E1",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0001",
+              "source_old_no": "OLD-A2",
+              "donation_id": "D-ALL",
+              "scope": "ALL",
+              "component": "GENERAL_SIDE",
+              "actual_batch_id": "B-SIDE-01",
+              "substituted_for": null,
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P2",
+              "order_id": "T-ACC-E2",
+              "banquet_code": "ELDER",
+              "credential_no": "NV-ACC-0002-S2",
+              "source_old_no": "OLD-B2",
+              "donation_id": "D-ELDER",
+              "scope": "ELDER",
+              "component": "ELDER_MAIN",
+              "actual_batch_id": "B-ELDER-SUB-01",
+              "substituted_for": "B-ELDER-01",
+              "review_state": "verified",
+              "review_label": "已复核"
+            },
+            {
+              "lot_id": "NV-ACC-0002#P1",
+              "order_id": "T-ACC-C1",
+              "banquet_code": "CHILDREN",
+              "credential_no": "NV-ACC-0002-S1",
+              "source_old_no": "OLD-B1",
+              "donation_id": "D-CHILD-2026",
+              "scope": "CHILDREN",
+              "component": "CHILD_NUTRITION",
+              "actual_batch_id": "B-CHILD-SUB-01",
+              "substituted_for": "B-CHILD-01",
+              "review_state": "verified",
+              "review_label": "已复核"
+            }
+          ]
+        },
+        "query": {
+          "recipe_id": "SYN-0005",
+          "class_id": "CLASS-LIN",
+          "qualified": true,
+          "point": "实际课入口",
+          "segments": [
+            {
+              "segment": "CHILD_NUTRITION",
+              "issued": true,
+              "hold_reason": null,
+              "hold_text": "",
+              "actual_batches": [
+                "B-CHILD-SUB-01"
+              ],
+              "unreviewed_batches": [],
+              "picked_up": true
+            },
+            {
+              "segment": "ELDER_MAIN",
+              "issued": true,
+              "hold_reason": null,
+              "hold_text": "",
+              "actual_batches": [
+                "B-ELDER-SUB-01"
+              ],
+              "unreviewed_batches": [],
+              "picked_up": true
+            },
+            {
+              "segment": "GENERAL_SIDE",
+              "issued": true,
+              "hold_reason": null,
+              "hold_text": "",
+              "actual_batches": [
+                "B-SIDE-01"
+              ],
+              "unreviewed_batches": [],
+              "picked_up": true
+            }
+          ],
+          "issued_segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "held_segments": []
+        }
+      }
+    }
+  ],
+  "recipe_qualified": {
+    "recipe_id": "SYN-0001",
+    "class_id": "CLASS-LIN",
+    "instructor_id": "INSTR-A",
+    "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+    "production_id": "PROD-ACC-DEMO",
+    "segments": [
+      "CHILD_NUTRITION",
+      "ELDER_MAIN",
+      "GENERAL_SIDE"
+    ],
+    "portion_count": 4,
+    "actual_batches": [
+      "B-CHILD-01",
+      "B-ELDER-01",
+      "B-SIDE-01"
+    ],
+    "qualified": true,
+    "trial_id": "TRY-0001",
+    "at": "2026-12-02T18:00:00+08:00",
+    "uses": [
+      {
+        "lot_id": "NV-ACC-0001#P1",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A1",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0001#P2",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A2",
+        "donation_id": "D-ALL",
+        "scope": "ALL",
+        "component": "GENERAL_SIDE",
+        "actual_batch_id": "B-SIDE-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P2",
+        "order_id": "T-ACC-E2",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0002-S2",
+        "source_old_no": "OLD-B2",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P1",
+        "order_id": "T-ACC-C1",
+        "banquet_code": "CHILDREN",
+        "credential_no": "NV-ACC-0002-S1",
+        "source_old_no": "OLD-B1",
+        "donation_id": "D-CHILD-2026",
+        "scope": "CHILDREN",
+        "component": "CHILD_NUTRITION",
+        "actual_batch_id": "B-CHILD-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      }
+    ]
+  },
+  "recipe_substitute": {
+    "recipe_id": "SYN-0002",
+    "class_id": "CLASS-LIN",
+    "instructor_id": "INSTR-A",
+    "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+    "production_id": "PROD-ACC-DEMO",
+    "segments": [
+      "CHILD_NUTRITION",
+      "ELDER_MAIN",
+      "GENERAL_SIDE"
+    ],
+    "portion_count": 4,
+    "actual_batches": [
+      "B-CHILD-SUB-01",
+      "B-ELDER-SUB-01",
+      "B-SIDE-01"
+    ],
+    "qualified": false,
+    "trial_id": "TRY-0002",
+    "at": "2026-12-02T18:00:00+08:00",
+    "uses": [
+      {
+        "lot_id": "NV-ACC-0001#P1",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A1",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-SUB-01",
+        "substituted_for": "B-ELDER-01",
+        "review_state": "unreviewed",
+        "review_label": "未复核"
+      },
+      {
+        "lot_id": "NV-ACC-0001#P2",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A2",
+        "donation_id": "D-ALL",
+        "scope": "ALL",
+        "component": "GENERAL_SIDE",
+        "actual_batch_id": "B-SIDE-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P2",
+        "order_id": "T-ACC-E2",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0002-S2",
+        "source_old_no": "OLD-B2",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-SUB-01",
+        "substituted_for": "B-ELDER-01",
+        "review_state": "unreviewed",
+        "review_label": "未复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P1",
+        "order_id": "T-ACC-C1",
+        "banquet_code": "CHILDREN",
+        "credential_no": "NV-ACC-0002-S1",
+        "source_old_no": "OLD-B1",
+        "donation_id": "D-CHILD-2026",
+        "scope": "CHILDREN",
+        "component": "CHILD_NUTRITION",
+        "actual_batch_id": "B-CHILD-SUB-01",
+        "substituted_for": "B-CHILD-01",
+        "review_state": "unreviewed",
+        "review_label": "未复核"
+      }
+    ]
+  },
+  "recipe_reduced_license": {
+    "recipe_id": "SYN-0003",
+    "class_id": "CLASS-LIN",
+    "instructor_id": "INSTR-A",
+    "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+    "production_id": "PROD-ACC-DEMO",
+    "segments": [
+      "CHILD_NUTRITION",
+      "ELDER_MAIN",
+      "GENERAL_SIDE"
+    ],
+    "portion_count": 4,
+    "actual_batches": [
+      "B-CHILD-01",
+      "B-ELDER-01",
+      "B-SIDE-01"
+    ],
+    "qualified": true,
+    "trial_id": "TRY-0003",
+    "at": "2026-12-02T18:00:00+08:00",
+    "uses": [
+      {
+        "lot_id": "NV-ACC-0001#P1",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A1",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0001#P2",
+        "order_id": "T-ACC-E1",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0001",
+        "source_old_no": "OLD-A2",
+        "donation_id": "D-ALL",
+        "scope": "ALL",
+        "component": "GENERAL_SIDE",
+        "actual_batch_id": "B-SIDE-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P2",
+        "order_id": "T-ACC-E2",
+        "banquet_code": "ELDER",
+        "credential_no": "NV-ACC-0002-S2",
+        "source_old_no": "OLD-B2",
+        "donation_id": "D-ELDER",
+        "scope": "ELDER",
+        "component": "ELDER_MAIN",
+        "actual_batch_id": "B-ELDER-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      },
+      {
+        "lot_id": "NV-ACC-0002#P1",
+        "order_id": "T-ACC-C1",
+        "banquet_code": "CHILDREN",
+        "credential_no": "NV-ACC-0002-S1",
+        "source_old_no": "OLD-B1",
+        "donation_id": "D-CHILD-2026",
+        "scope": "CHILDREN",
+        "component": "CHILD_NUTRITION",
+        "actual_batch_id": "B-CHILD-01",
+        "substituted_for": null,
+        "review_state": "verified",
+        "review_label": "已复核"
+      }
+    ]
+  },
+  "routes": {
+    "legacy_class": "CLASS-JIA",
+    "new_class": "CLASS-LIN",
+    "legacy_commitment": {
+      "class_id": "CLASS-JIA",
+      "name": "甲班",
+      "committed_segments": [
+        "ELDER_MAIN",
+        "GENERAL_SIDE",
+        "CHILD_NUTRITION"
+      ],
+      "delivered_segments": [
+        "ELDER_MAIN",
+        "GENERAL_SIDE",
+        "CHILD_NUTRITION"
+      ],
+      "issued_lectureware": [
+        "甲班旧版食谱"
+      ],
+      "note": "旧菜谱使用承诺已发（四食段），须始终兑现"
+    },
+    "legacy_honored": true,
+    "pre_class_review": [
+      "B-ELDER-SUB-01"
+    ],
+    "reviewable_later": [
+      "B-CHILD-SUB-01"
+    ],
+    "chosen_route": "per_segment",
+    "chosen_route_label": "路线二：依据真实独立食段对局部新读者放行，余下用原可教内容履约",
+    "route_whole": {
+      "can_add_license": false,
+      "halted_segments": [
+        "儿童营养餐"
+      ],
+      "legacy_honored": true,
+      "note": "未选；整份复做需全食段复核通过才能新增许可"
+    },
+    "route_per_segment": {
+      "recipe_id": "SYN-0004",
+      "claimable_at_entrance": [
+        "老人软食",
+        "通用杂粮饭"
+      ],
+      "halted_until_review": [
+        "儿童营养餐"
+      ],
+      "legacy_honored": true,
+      "entrance_query": {
+        "recipe_id": "SYN-0004",
+        "class_id": "CLASS-LIN",
+        "qualified": false,
+        "point": "实际课入口",
+        "segments": [
+          {
+            "segment": "CHILD_NUTRITION",
+            "issued": false,
+            "hold_reason": "BATCH_UNREVIEWED",
+            "hold_text": "实际原料批未复核，停到复核完成",
+            "actual_batches": [
+              "B-CHILD-SUB-01"
+            ],
+            "unreviewed_batches": [
+              "B-CHILD-SUB-01"
+            ],
+            "picked_up": false
+          },
+          {
+            "segment": "ELDER_MAIN",
+            "issued": true,
+            "hold_reason": null,
+            "hold_text": "",
+            "actual_batches": [
+              "B-ELDER-SUB-01"
+            ],
+            "unreviewed_batches": [],
+            "picked_up": true
+          },
+          {
+            "segment": "GENERAL_SIDE",
+            "issued": true,
+            "hold_reason": null,
+            "hold_text": "",
+            "actual_batches": [
+              "B-SIDE-01"
+            ],
+            "unreviewed_batches": [],
+            "picked_up": true
+          }
+        ],
+        "issued_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "held_segments": [
+          "CHILD_NUTRITION"
+        ]
+      }
+    },
+    "halted_until_review": [
+      "儿童营养餐"
+    ],
+    "claimable_at_entrance": [
+      "老人软食",
+      "通用杂粮饭"
+    ],
+    "after_review": {
+      "reviewed_batch": "B-CHILD-SUB-01",
+      "recipe_id": "SYN-0005",
+      "claimable_at_entrance": [
+        "儿童营养餐",
+        "老人软食",
+        "通用杂粮饭"
+      ]
+    },
+    "quota_query": {
+      "CLASS-LIN": {
+        "class_id": "CLASS-LIN",
+        "quota": 6,
+        "used": 5,
+        "remaining": 1,
+        "results": [
+          {
+            "trial_id": "TRY-0001",
+            "class_id": "CLASS-LIN",
+            "instructor_id": "INSTR-A",
+            "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+            "production_id": "PROD-ACC-DEMO",
+            "segments": [
+              "CHILD_NUTRITION",
+              "ELDER_MAIN",
+              "GENERAL_SIDE"
+            ],
+            "actual_batches": [
+              "B-CHILD-01",
+              "B-ELDER-01",
+              "B-SIDE-01"
+            ],
+            "qualified": true,
+            "at": "2026-12-02T18:00:00+08:00"
+          },
+          {
+            "trial_id": "TRY-0002",
+            "class_id": "CLASS-LIN",
+            "instructor_id": "INSTR-A",
+            "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+            "production_id": "PROD-ACC-DEMO",
+            "segments": [
+              "CHILD_NUTRITION",
+              "ELDER_MAIN",
+              "GENERAL_SIDE"
+            ],
+            "actual_batches": [
+              "B-CHILD-SUB-01",
+              "B-ELDER-SUB-01",
+              "B-SIDE-01"
+            ],
+            "qualified": false,
+            "at": "2026-12-02T18:00:00+08:00"
+          },
+          {
+            "trial_id": "TRY-0003",
+            "class_id": "CLASS-LIN",
+            "instructor_id": "INSTR-A",
+            "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+            "production_id": "PROD-ACC-DEMO",
+            "segments": [
+              "CHILD_NUTRITION",
+              "ELDER_MAIN",
+              "GENERAL_SIDE"
+            ],
+            "actual_batches": [
+              "B-CHILD-01",
+              "B-ELDER-01",
+              "B-SIDE-01"
+            ],
+            "qualified": true,
+            "at": "2026-12-02T18:00:00+08:00"
+          },
+          {
+            "trial_id": "TRY-0004",
+            "class_id": "CLASS-LIN",
+            "instructor_id": "INSTR-A",
+            "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+            "production_id": "PROD-ACC-DEMO",
+            "segments": [
+              "CHILD_NUTRITION",
+              "ELDER_MAIN",
+              "GENERAL_SIDE"
+            ],
+            "actual_batches": [
+              "B-CHILD-SUB-01",
+              "B-ELDER-SUB-01",
+              "B-SIDE-01"
+            ],
+            "qualified": false,
+            "at": "2026-12-02T18:00:00+08:00"
+          },
+          {
+            "trial_id": "TRY-0005",
+            "class_id": "CLASS-LIN",
+            "instructor_id": "INSTR-A",
+            "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+            "production_id": "PROD-ACC-DEMO",
+            "segments": [
+              "CHILD_NUTRITION",
+              "ELDER_MAIN",
+              "GENERAL_SIDE"
+            ],
+            "actual_batches": [
+              "B-CHILD-SUB-01",
+              "B-ELDER-SUB-01",
+              "B-SIDE-01"
+            ],
+            "qualified": true,
+            "at": "2026-12-02T18:00:00+08:00"
+          }
+        ]
+      },
+      "CLASS-JIA": {
+        "class_id": "CLASS-JIA",
+        "quota": 2,
+        "used": 0,
+        "remaining": 2,
+        "results": []
+      }
+    }
+  },
+  "quota_query": {
+    "CLASS-LIN": {
+      "class_id": "CLASS-LIN",
+      "quota": 6,
+      "used": 5,
+      "remaining": 1,
+      "results": [
+        {
+          "trial_id": "TRY-0001",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "actual_batches": [
+            "B-CHILD-01",
+            "B-ELDER-01",
+            "B-SIDE-01"
+          ],
+          "qualified": true,
+          "at": "2026-12-02T18:00:00+08:00"
+        },
+        {
+          "trial_id": "TRY-0002",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "actual_batches": [
+            "B-CHILD-SUB-01",
+            "B-ELDER-SUB-01",
+            "B-SIDE-01"
+          ],
+          "qualified": false,
+          "at": "2026-12-02T18:00:00+08:00"
+        },
+        {
+          "trial_id": "TRY-0003",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "actual_batches": [
+            "B-CHILD-01",
+            "B-ELDER-01",
+            "B-SIDE-01"
+          ],
+          "qualified": true,
+          "at": "2026-12-02T18:00:00+08:00"
+        },
+        {
+          "trial_id": "TRY-0004",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "actual_batches": [
+            "B-CHILD-SUB-01",
+            "B-ELDER-SUB-01",
+            "B-SIDE-01"
+          ],
+          "qualified": false,
+          "at": "2026-12-02T18:00:00+08:00"
+        },
+        {
+          "trial_id": "TRY-0005",
+          "class_id": "CLASS-LIN",
+          "instructor_id": "INSTR-A",
+          "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+          "production_id": "PROD-ACC-DEMO",
+          "segments": [
+            "CHILD_NUTRITION",
+            "ELDER_MAIN",
+            "GENERAL_SIDE"
+          ],
+          "actual_batches": [
+            "B-CHILD-SUB-01",
+            "B-ELDER-SUB-01",
+            "B-SIDE-01"
+          ],
+          "qualified": true,
+          "at": "2026-12-02T18:00:00+08:00"
+        }
+      ]
+    },
+    "CLASS-JIA": {
+      "class_id": "CLASS-JIA",
+      "quota": 2,
+      "used": 0,
+      "remaining": 2,
+      "results": []
+    }
+  },
+  "desk": {
+    "classes": [
+      {
+        "class_id": "CLASS-JIA",
+        "name": "甲班",
+        "committed_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "delivered_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "issued_lectureware": [
+          "甲班旧版食谱"
+        ],
+        "note": "旧菜谱使用承诺已发（四食段），须始终兑现"
+      },
+      {
+        "class_id": "CLASS-LIN",
+        "name": "邻里班",
+        "committed_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "delivered_segments": [],
+        "issued_lectureware": [],
+        "note": "接受当天实做的新版"
+      }
+    ],
+    "instructors": [
+      {
+        "instructor_id": "INSTR-A",
+        "allowed_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "lectureware_segments": [
+          "ELDER_MAIN",
+          "GENERAL_SIDE",
+          "CHILD_NUTRITION"
+        ],
+        "note": "配方使用范围与课件发放范围初始为全部三食段"
+      }
+    ],
+    "trial_quota": {
+      "CLASS-LIN": 6,
+      "CLASS-JIA": 2
+    },
+    "trials": [
+      {
+        "trial_id": "TRY-0001",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "actual_batches": [
+          "B-CHILD-01",
+          "B-ELDER-01",
+          "B-SIDE-01"
+        ],
+        "qualified": true,
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "trial_id": "TRY-0002",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "actual_batches": [
+          "B-CHILD-SUB-01",
+          "B-ELDER-SUB-01",
+          "B-SIDE-01"
+        ],
+        "qualified": false,
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "trial_id": "TRY-0003",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "actual_batches": [
+          "B-CHILD-01",
+          "B-ELDER-01",
+          "B-SIDE-01"
+        ],
+        "qualified": true,
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "trial_id": "TRY-0004",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "actual_batches": [
+          "B-CHILD-SUB-01",
+          "B-ELDER-SUB-01",
+          "B-SIDE-01"
+        ],
+        "qualified": false,
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "trial_id": "TRY-0005",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "actual_batches": [
+          "B-CHILD-SUB-01",
+          "B-ELDER-SUB-01",
+          "B-SIDE-01"
+        ],
+        "qualified": true,
+        "at": "2026-12-02T18:00:00+08:00"
+      }
+    ],
+    "recipes": [
+      {
+        "recipe_id": "SYN-0001",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "portion_count": 4,
+        "actual_batches": [
+          "B-CHILD-01",
+          "B-ELDER-01",
+          "B-SIDE-01"
+        ],
+        "qualified": true,
+        "trial_id": "TRY-0001",
+        "at": "2026-12-02T18:00:00+08:00",
+        "uses": [
+          {
+            "lot_id": "NV-ACC-0001#P1",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A1",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0001#P2",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A2",
+            "donation_id": "D-ALL",
+            "scope": "ALL",
+            "component": "GENERAL_SIDE",
+            "actual_batch_id": "B-SIDE-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P2",
+            "order_id": "T-ACC-E2",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0002-S2",
+            "source_old_no": "OLD-B2",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P1",
+            "order_id": "T-ACC-C1",
+            "banquet_code": "CHILDREN",
+            "credential_no": "NV-ACC-0002-S1",
+            "source_old_no": "OLD-B1",
+            "donation_id": "D-CHILD-2026",
+            "scope": "CHILDREN",
+            "component": "CHILD_NUTRITION",
+            "actual_batch_id": "B-CHILD-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          }
+        ]
+      },
+      {
+        "recipe_id": "SYN-0002",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "portion_count": 4,
+        "actual_batches": [
+          "B-CHILD-SUB-01",
+          "B-ELDER-SUB-01",
+          "B-SIDE-01"
+        ],
+        "qualified": false,
+        "trial_id": "TRY-0002",
+        "at": "2026-12-02T18:00:00+08:00",
+        "uses": [
+          {
+            "lot_id": "NV-ACC-0001#P1",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A1",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-SUB-01",
+            "substituted_for": "B-ELDER-01",
+            "review_state": "unreviewed",
+            "review_label": "未复核"
+          },
+          {
+            "lot_id": "NV-ACC-0001#P2",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A2",
+            "donation_id": "D-ALL",
+            "scope": "ALL",
+            "component": "GENERAL_SIDE",
+            "actual_batch_id": "B-SIDE-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P2",
+            "order_id": "T-ACC-E2",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0002-S2",
+            "source_old_no": "OLD-B2",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-SUB-01",
+            "substituted_for": "B-ELDER-01",
+            "review_state": "unreviewed",
+            "review_label": "未复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P1",
+            "order_id": "T-ACC-C1",
+            "banquet_code": "CHILDREN",
+            "credential_no": "NV-ACC-0002-S1",
+            "source_old_no": "OLD-B1",
+            "donation_id": "D-CHILD-2026",
+            "scope": "CHILDREN",
+            "component": "CHILD_NUTRITION",
+            "actual_batch_id": "B-CHILD-SUB-01",
+            "substituted_for": "B-CHILD-01",
+            "review_state": "unreviewed",
+            "review_label": "未复核"
+          }
+        ]
+      },
+      {
+        "recipe_id": "SYN-0003",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "portion_count": 4,
+        "actual_batches": [
+          "B-CHILD-01",
+          "B-ELDER-01",
+          "B-SIDE-01"
+        ],
+        "qualified": true,
+        "trial_id": "TRY-0003",
+        "at": "2026-12-02T18:00:00+08:00",
+        "uses": [
+          {
+            "lot_id": "NV-ACC-0001#P1",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A1",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0001#P2",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A2",
+            "donation_id": "D-ALL",
+            "scope": "ALL",
+            "component": "GENERAL_SIDE",
+            "actual_batch_id": "B-SIDE-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P2",
+            "order_id": "T-ACC-E2",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0002-S2",
+            "source_old_no": "OLD-B2",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P1",
+            "order_id": "T-ACC-C1",
+            "banquet_code": "CHILDREN",
+            "credential_no": "NV-ACC-0002-S1",
+            "source_old_no": "OLD-B1",
+            "donation_id": "D-CHILD-2026",
+            "scope": "CHILDREN",
+            "component": "CHILD_NUTRITION",
+            "actual_batch_id": "B-CHILD-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          }
+        ]
+      },
+      {
+        "recipe_id": "SYN-0004",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "portion_count": 4,
+        "actual_batches": [
+          "B-CHILD-SUB-01",
+          "B-ELDER-SUB-01",
+          "B-SIDE-01"
+        ],
+        "qualified": false,
+        "trial_id": "TRY-0004",
+        "at": "2026-12-02T18:00:00+08:00",
+        "uses": [
+          {
+            "lot_id": "NV-ACC-0001#P1",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A1",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-SUB-01",
+            "substituted_for": "B-ELDER-01",
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0001#P2",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A2",
+            "donation_id": "D-ALL",
+            "scope": "ALL",
+            "component": "GENERAL_SIDE",
+            "actual_batch_id": "B-SIDE-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P2",
+            "order_id": "T-ACC-E2",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0002-S2",
+            "source_old_no": "OLD-B2",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-SUB-01",
+            "substituted_for": "B-ELDER-01",
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P1",
+            "order_id": "T-ACC-C1",
+            "banquet_code": "CHILDREN",
+            "credential_no": "NV-ACC-0002-S1",
+            "source_old_no": "OLD-B1",
+            "donation_id": "D-CHILD-2026",
+            "scope": "CHILDREN",
+            "component": "CHILD_NUTRITION",
+            "actual_batch_id": "B-CHILD-SUB-01",
+            "substituted_for": "B-CHILD-01",
+            "review_state": "unreviewed",
+            "review_label": "未复核"
+          }
+        ]
+      },
+      {
+        "recipe_id": "SYN-0005",
+        "class_id": "CLASS-LIN",
+        "instructor_id": "INSTR-A",
+        "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+        "production_id": "PROD-ACC-DEMO",
+        "segments": [
+          "CHILD_NUTRITION",
+          "ELDER_MAIN",
+          "GENERAL_SIDE"
+        ],
+        "portion_count": 4,
+        "actual_batches": [
+          "B-CHILD-SUB-01",
+          "B-ELDER-SUB-01",
+          "B-SIDE-01"
+        ],
+        "qualified": true,
+        "trial_id": "TRY-0005",
+        "at": "2026-12-02T18:00:00+08:00",
+        "uses": [
+          {
+            "lot_id": "NV-ACC-0001#P1",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A1",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-SUB-01",
+            "substituted_for": "B-ELDER-01",
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0001#P2",
+            "order_id": "T-ACC-E1",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0001",
+            "source_old_no": "OLD-A2",
+            "donation_id": "D-ALL",
+            "scope": "ALL",
+            "component": "GENERAL_SIDE",
+            "actual_batch_id": "B-SIDE-01",
+            "substituted_for": null,
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P2",
+            "order_id": "T-ACC-E2",
+            "banquet_code": "ELDER",
+            "credential_no": "NV-ACC-0002-S2",
+            "source_old_no": "OLD-B2",
+            "donation_id": "D-ELDER",
+            "scope": "ELDER",
+            "component": "ELDER_MAIN",
+            "actual_batch_id": "B-ELDER-SUB-01",
+            "substituted_for": "B-ELDER-01",
+            "review_state": "verified",
+            "review_label": "已复核"
+          },
+          {
+            "lot_id": "NV-ACC-0002#P1",
+            "order_id": "T-ACC-C1",
+            "banquet_code": "CHILDREN",
+            "credential_no": "NV-ACC-0002-S1",
+            "source_old_no": "OLD-B1",
+            "donation_id": "D-CHILD-2026",
+            "scope": "CHILDREN",
+            "component": "CHILD_NUTRITION",
+            "actual_batch_id": "B-CHILD-SUB-01",
+            "substituted_for": "B-CHILD-01",
+            "review_state": "verified",
+            "review_label": "已复核"
+          }
+        ]
+      }
+    ],
+    "issuances": [
+      {
+        "issuance_id": "LWN-0001",
+        "recipe_id": "SYN-0001",
+        "class_id": "CLASS-LIN",
+        "segment": "CHILD_NUTRITION",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0002",
+        "recipe_id": "SYN-0001",
+        "class_id": "CLASS-LIN",
+        "segment": "ELDER_MAIN",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0003",
+        "recipe_id": "SYN-0001",
+        "class_id": "CLASS-LIN",
+        "segment": "GENERAL_SIDE",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0004",
+        "recipe_id": "SYN-0002",
+        "class_id": "CLASS-LIN",
+        "segment": "GENERAL_SIDE",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0005",
+        "recipe_id": "SYN-0003",
+        "class_id": "CLASS-LIN",
+        "segment": "ELDER_MAIN",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0006",
+        "recipe_id": "SYN-0003",
+        "class_id": "CLASS-LIN",
+        "segment": "GENERAL_SIDE",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0007",
+        "recipe_id": "SYN-0004",
+        "class_id": "CLASS-LIN",
+        "segment": "ELDER_MAIN",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0008",
+        "recipe_id": "SYN-0004",
+        "class_id": "CLASS-LIN",
+        "segment": "GENERAL_SIDE",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0009",
+        "recipe_id": "SYN-0005",
+        "class_id": "CLASS-LIN",
+        "segment": "CHILD_NUTRITION",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0010",
+        "recipe_id": "SYN-0005",
+        "class_id": "CLASS-LIN",
+        "segment": "ELDER_MAIN",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      },
+      {
+        "issuance_id": "LWN-0011",
+        "recipe_id": "SYN-0005",
+        "class_id": "CLASS-LIN",
+        "segment": "GENERAL_SIDE",
+        "point": "实际课入口",
+        "at": "2026-12-02T18:00:00+08:00"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "一、真实交餐 -> 菜谱履历（承诺不入账，换发链补绑定）",
+      "paragraphs": [
+        "来源为验收班次公益店已领取簿的真实交餐 4 份；候补的 OLD-C1, OLD-C2 只是餐券名册里的承诺，候补桌从未领到餐，因此不进入任何菜谱履历。",
+        "每条真实交餐按来源旧号补绑定到当次实际使用原料批与被替代成分；换发子券（如 NV-ACC-0002-S1/S2）与母券共享来源旧号，所以换发链上的有效兑付仍能正确归入履历。"
+      ],
+      "tables": [
+        {
+          "caption": "真实交餐（补绑定实际原料批）",
+          "headers": [
+            "领取记录",
+            "凭证",
+            "宴席",
+            "来源旧号",
+            "食段",
+            "实际原料批",
+            "替代原批"
+          ],
+          "rows": [
+            [
+              "NV-ACC-0001#P1",
+              "NV-ACC-0001",
+              "ELDER",
+              "OLD-A1",
+              "老人软食",
+              "B-ELDER-01",
+              "—"
+            ],
+            [
+              "NV-ACC-0001#P2",
+              "NV-ACC-0001",
+              "ELDER",
+              "OLD-A2",
+              "通用杂粮饭",
+              "B-SIDE-01",
+              "—"
+            ],
+            [
+              "NV-ACC-0002#P2",
+              "NV-ACC-0002-S2",
+              "ELDER",
+              "OLD-B2",
+              "老人软食",
+              "B-ELDER-01",
+              "—"
+            ],
+            [
+              "NV-ACC-0002#P1",
+              "NV-ACC-0002-S1",
+              "CHILDREN",
+              "OLD-B1",
+              "儿童营养餐",
+              "B-CHILD-01",
+              "—"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "二、合格食谱：试做成功、全食段课件可发",
+      "paragraphs": [
+        "试课输入记录 TCI-PROD-ACC-DEMO-CLASS-LIN 按真实交餐 4 份次签署，摘要 d6b5d68c62906e71… 可供校验。",
+        "教学台按邻里班承诺、授课人配方范围与独立试做名额试做，生成合成食谱 SYN-0001（qualified=True），三食段课件均在实际课入口发放。"
+      ],
+      "blocks": [
+        {
+          "heading": "合成食谱（合格履历）",
+          "data": {
+            "recipe_id": "SYN-0001",
+            "class_id": "CLASS-LIN",
+            "instructor_id": "INSTR-A",
+            "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+            "production_id": "PROD-ACC-DEMO",
+            "segments": [
+              "CHILD_NUTRITION",
+              "ELDER_MAIN",
+              "GENERAL_SIDE"
+            ],
+            "portion_count": 4,
+            "actual_batches": [
+              "B-CHILD-01",
+              "B-ELDER-01",
+              "B-SIDE-01"
+            ],
+            "qualified": true,
+            "trial_id": "TRY-0001",
+            "at": "2026-12-02T18:00:00+08:00",
+            "uses": [
+              {
+                "lot_id": "NV-ACC-0001#P1",
+                "order_id": "T-ACC-E1",
+                "banquet_code": "ELDER",
+                "credential_no": "NV-ACC-0001",
+                "source_old_no": "OLD-A1",
+                "donation_id": "D-ELDER",
+                "scope": "ELDER",
+                "component": "ELDER_MAIN",
+                "actual_batch_id": "B-ELDER-01",
+                "substituted_for": null,
+                "review_state": "verified",
+                "review_label": "已复核"
+              },
+              {
+                "lot_id": "NV-ACC-0001#P2",
+                "order_id": "T-ACC-E1",
+                "banquet_code": "ELDER",
+                "credential_no": "NV-ACC-0001",
+                "source_old_no": "OLD-A2",
+                "donation_id": "D-ALL",
+                "scope": "ALL",
+                "component": "GENERAL_SIDE",
+                "actual_batch_id": "B-SIDE-01",
+                "substituted_for": null,
+                "review_state": "verified",
+                "review_label": "已复核"
+              },
+              {
+                "lot_id": "NV-ACC-0002#P2",
+                "order_id": "T-ACC-E2",
+                "banquet_code": "ELDER",
+                "credential_no": "NV-ACC-0002-S2",
+                "source_old_no": "OLD-B2",
+                "donation_id": "D-ELDER",
+                "scope": "ELDER",
+                "component": "ELDER_MAIN",
+                "actual_batch_id": "B-ELDER-01",
+                "substituted_for": null,
+                "review_state": "verified",
+                "review_label": "已复核"
+              },
+              {
+                "lot_id": "NV-ACC-0002#P1",
+                "order_id": "T-ACC-C1",
+                "banquet_code": "CHILDREN",
+                "credential_no": "NV-ACC-0002-S1",
+                "source_old_no": "OLD-B1",
+                "donation_id": "D-CHILD-2026",
+                "scope": "CHILDREN",
+                "component": "CHILD_NUTRITION",
+                "actual_batch_id": "B-CHILD-01",
+                "substituted_for": null,
+                "review_state": "verified",
+                "review_label": "已复核"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "三、换用另一批替代料（授课人权限固定）：试做可、课件停到复核",
+      "paragraphs": [
+        "把履历换成使用未复核替代料（老人软食 B-ELDER-SUB-01、儿童营养餐 B-CHILD-SUB-01），授课人权限保持不变。试做本身是对原料的评估，因此照常成功；但受影响食段的课件停到复核完成，只有通用杂粮饭课件仍可发。"
+      ],
+      "blocks": [
+        {
+          "heading": "替代料合成食谱",
+          "data": {
+            "recipe_id": "SYN-0002",
+            "class_id": "CLASS-LIN",
+            "instructor_id": "INSTR-A",
+            "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+            "production_id": "PROD-ACC-DEMO",
+            "segments": [
+              "CHILD_NUTRITION",
+              "ELDER_MAIN",
+              "GENERAL_SIDE"
+            ],
+            "portion_count": 4,
+            "actual_batches": [
+              "B-CHILD-SUB-01",
+              "B-ELDER-SUB-01",
+              "B-SIDE-01"
+            ],
+            "qualified": false,
+            "trial_id": "TRY-0002",
+            "at": "2026-12-02T18:00:00+08:00",
+            "uses": [
+              {
+                "lot_id": "NV-ACC-0001#P1",
+                "order_id": "T-ACC-E1",
+                "banquet_code": "ELDER",
+                "credential_no": "NV-ACC-0001",
+                "source_old_no": "OLD-A1",
+                "donation_id": "D-ELDER",
+                "scope": "ELDER",
+                "component": "ELDER_MAIN",
+                "actual_batch_id": "B-ELDER-SUB-01",
+                "substituted_for": "B-ELDER-01",
+                "review_state": "unreviewed",
+                "review_label": "未复核"
+              },
+              {
+                "lot_id": "NV-ACC-0001#P2",
+                "order_id": "T-ACC-E1",
+                "banquet_code": "ELDER",
+                "credential_no": "NV-ACC-0001",
+                "source_old_no": "OLD-A2",
+                "donation_id": "D-ALL",
+                "scope": "ALL",
+                "component": "GENERAL_SIDE",
+                "actual_batch_id": "B-SIDE-01",
+                "substituted_for": null,
+                "review_state": "verified",
+                "review_label": "已复核"
+              },
+              {
+                "lot_id": "NV-ACC-0002#P2",
+                "order_id": "T-ACC-E2",
+                "banquet_code": "ELDER",
+                "credential_no": "NV-ACC-0002-S2",
+                "source_old_no": "OLD-B2",
+                "donation_id": "D-ELDER",
+                "scope": "ELDER",
+                "component": "ELDER_MAIN",
+                "actual_batch_id": "B-ELDER-SUB-01",
+                "substituted_for": "B-ELDER-01",
+                "review_state": "unreviewed",
+                "review_label": "未复核"
+              },
+              {
+                "lot_id": "NV-ACC-0002#P1",
+                "order_id": "T-ACC-C1",
+                "banquet_code": "CHILDREN",
+                "credential_no": "NV-ACC-0002-S1",
+                "source_old_no": "OLD-B1",
+                "donation_id": "D-CHILD-2026",
+                "scope": "CHILDREN",
+                "component": "CHILD_NUTRITION",
+                "actual_batch_id": "B-CHILD-SUB-01",
+                "substituted_for": "B-CHILD-01",
+                "review_state": "unreviewed",
+                "review_label": "未复核"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "四、合格履历 + 只缩减授课人许可：现场查课件是否已发",
+      "paragraphs": [
+        "沿用合格履历，仅把授课人课件许可收窄到不含儿童营养餐。食谱本身仍合格，但儿童营养餐课件在现场发放口查为“未发”。"
+      ],
+      "blocks": [
+        {
+          "heading": "缩减许可后的合成食谱",
+          "data": {
+            "recipe_id": "SYN-0003",
+            "class_id": "CLASS-LIN",
+            "instructor_id": "INSTR-A",
+            "source_record_id": "TCI-PROD-ACC-DEMO-CLASS-LIN",
+            "production_id": "PROD-ACC-DEMO",
+            "segments": [
+              "CHILD_NUTRITION",
+              "ELDER_MAIN",
+              "GENERAL_SIDE"
+            ],
+            "portion_count": 4,
+            "actual_batches": [
+              "B-CHILD-01",
+              "B-ELDER-01",
+              "B-SIDE-01"
+            ],
+            "qualified": true,
+            "trial_id": "TRY-0003",
+            "at": "2026-12-02T18:00:00+08:00",
+            "uses": [
+              {
+                "lot_id": "NV-ACC-0001#P1",
+                "order_id": "T-ACC-E1",
+                "banquet_code": "ELDER",
+                "credential_no": "NV-ACC-0001",
+                "source_old_no": "OLD-A1",
+                "donation_id": "D-ELDER",
+                "scope": "ELDER",
+                "component": "ELDER_MAIN",
+                "actual_batch_id": "B-ELDER-01",
+                "substituted_for": null,
+                "review_state": "verified",
+                "review_label": "已复核"
+              },
+              {
+                "lot_id": "NV-ACC-0001#P2",
+                "order_id": "T-ACC-E1",
+                "banquet_code": "ELDER",
+                "credential_no": "NV-ACC-0001",
+                "source_old_no": "OLD-A2",
+                "donation_id": "D-ALL",
+                "scope": "ALL",
+                "component": "GENERAL_SIDE",
+                "actual_batch_id": "B-SIDE-01",
+                "substituted_for": null,
+                "review_state": "verified",
+                "review_label": "已复核"
+              },
+              {
+                "lot_id": "NV-ACC-0002#P2",
+                "order_id": "T-ACC-E2",
+                "banquet_code": "ELDER",
+                "credential_no": "NV-ACC-0002-S2",
+                "source_old_no": "OLD-B2",
+                "donation_id": "D-ELDER",
+                "scope": "ELDER",
+                "component": "ELDER_MAIN",
+                "actual_batch_id": "B-ELDER-01",
+                "substituted_for": null,
+                "review_state": "verified",
+                "review_label": "已复核"
+              },
+              {
+                "lot_id": "NV-ACC-0002#P1",
+                "order_id": "T-ACC-C1",
+                "banquet_code": "CHILDREN",
+                "credential_no": "NV-ACC-0002-S1",
+                "source_old_no": "OLD-B1",
+                "donation_id": "D-CHILD-2026",
+                "scope": "CHILDREN",
+                "component": "CHILD_NUTRITION",
+                "actual_batch_id": "B-CHILD-01",
+                "substituted_for": null,
+                "review_state": "verified",
+                "review_label": "已复核"
+              }
+            ]
+          }
+        },
+        {
+          "heading": "实际课入口发放查询",
+          "data": {
+            "recipe_id": "SYN-0004",
+            "class_id": "CLASS-LIN",
+            "qualified": false,
+            "point": "实际课入口",
+            "segments": [
+              {
+                "segment": "CHILD_NUTRITION",
+                "issued": false,
+                "hold_reason": "BATCH_UNREVIEWED",
+                "hold_text": "实际原料批未复核，停到复核完成",
+                "actual_batches": [
+                  "B-CHILD-SUB-01"
+                ],
+                "unreviewed_batches": [
+                  "B-CHILD-SUB-01"
+                ],
+                "picked_up": false
+              },
+              {
+                "segment": "ELDER_MAIN",
+                "issued": true,
+                "hold_reason": null,
+                "hold_text": "",
+                "actual_batches": [
+                  "B-ELDER-SUB-01"
+                ],
+                "unreviewed_batches": [],
+                "picked_up": true
+              },
+              {
+                "segment": "GENERAL_SIDE",
+                "issued": true,
+                "hold_reason": null,
+                "hold_text": "",
+                "actual_batches": [
+                  "B-SIDE-01"
+                ],
+                "unreviewed_batches": [],
+                "picked_up": true
+              }
+            ],
+            "issued_segments": [
+              "ELDER_MAIN",
+              "GENERAL_SIDE"
+            ],
+            "held_segments": [
+              "CHILD_NUTRITION"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "五、甲班旧承诺 vs 邻里班新版：选定路线与停发/可领清单",
+      "paragraphs": [
+        "甲班的旧菜谱使用承诺已发（四食段均已交付）；邻里班接受当天实做的新版。",
+        "开课前只够复核一次（已复核 B-ELDER-SUB-01）；儿童营养餐的替代料 B-CHILD-SUB-01 虽有可核记录，开课时仍未复核。",
+        "选定：路线二：依据真实独立食段对局部新读者放行，余下用原可教内容履约。已复核的老人软食、通用杂粮饭新版课件可在实际课入口领取；儿童营养餐停到复核完成，余下以甲班原可教内容履约。两条路线的新版覆盖不同，但都兑现甲班原有承诺。",
+        "复核完成后补做复核 B-CHILD-SUB-01，儿童营养餐课件随即恢复可领（儿童营养餐、老人软食、通用杂粮饭），可见“停到复核完成”是有条件停发。"
+      ],
+      "tables": [
+        {
+          "caption": "两条路线对比（甲班原有承诺均兑现）",
+          "headers": [
+            "路线",
+            "能否新增整份许可",
+            "停止到复核完成的食段",
+            "实际课入口可领"
+          ],
+          "rows": [
+            [
+              "整份复做",
+              "否（有未复核）",
+              "儿童营养餐",
+              "（整份不放行）"
+            ],
+            [
+              "按独立食段（选定）",
+              "—",
+              "儿童营养餐",
+              "老人软食、通用杂粮饭"
+            ]
+          ]
+        },
+        {
+          "caption": "真实耗用的试做名额（按班级可查）",
+          "headers": [
+            "班级",
+            "名额",
+            "真实耗用",
+            "剩余"
+          ],
+          "rows": [
+            [
+              "CLASS-LIN",
+              6,
+              5,
+              1
+            ],
+            [
+              "CLASS-JIA",
+              2,
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

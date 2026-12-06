@@ -29,6 +29,20 @@ from meal_vouchers import (  # noqa: F401
     run_whole_batch,
 )
 from meal_vouchers.scenarios import run_acceptance_shift, run_batch_100, run_demo
+from meal_vouchers.recipe import (  # noqa: F401
+    BatchRegistry,
+    IngredientBatch,
+    RecipeHistory,
+    build_recipe_history,
+    sign_trial_class_input,
+    verify_trial_class_input,
+)
+from meal_vouchers.teaching import (  # noqa: F401
+    ClassCommitment,
+    InstructorLicense,
+    TeachingDesk,
+)
+from meal_vouchers.teaching_scenarios import run_teaching_lesson  # noqa: F401
 
 __all__ = [
     "ConversionWindow", "ConversionRecord", "CharityShop", "SplitDevice",
@@ -37,6 +51,11 @@ __all__ = [
     "Disposition", "DonationApproval", "ExchangeConfirmation", "NewVoucher",
     "OldVoucher", "PortionLot", "Route", "TableOrder", "VoucherError",
     "run_demo", "run_acceptance_shift", "run_batch_100",
+    # 复盘食谱 / 教学台
+    "BatchRegistry", "IngredientBatch", "RecipeHistory",
+    "build_recipe_history", "sign_trial_class_input", "verify_trial_class_input",
+    "ClassCommitment", "InstructorLicense", "TeachingDesk",
+    "run_teaching_lesson",
 ]
 
 

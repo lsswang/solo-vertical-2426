@@ -3,11 +3,31 @@
 > 题目：一百张社区餐券换了面额，公益店能收下其中哪几张？
 > 本仓库把题面中的全部业务规则落成一个**可运行、可测试、可核验**的纯 Python（标准库）系统，
 > 并完整演练题面给出的三个反事实情形、两条办理路线与最终验收班次。
+> 另含**教学厨房**链路：从真实交餐派生复盘食谱 -> 签署试课输入 -> 生成第二日可发的
+> 合成食谱/可查试做结果 -> 按实际课入口裁决课件发放。
 >
 - 运行全流程实录：`python3 main.py demo`（或 `bash run_demo.sh`）
-- 运行全部测试：`bash run_tests.sh`（32 个用例）
+- 只运行教学厨房链路：`python3 -m meal_vouchers.cli lesson`
+- 运行全部测试：`bash run_tests.sh`（53 个用例）
 - 结构化结果：`output/demo_report.json`、`output/demo_transcript.md`、
-  `output/acceptance_report.json`、`output/batch_report.json`
+  `output/acceptance_report.json`、`output/batch_report.json`、
+  `output/teaching_report.json`、`output/teaching_transcript.md`
+
+---
+
+## 0. 修复与新增（相对初始快照）
+
+- **修复 `known_issues/table_order.py` 揭示的来次缺陷**：`assign_lots_to_banquets`
+  原先按分份序号贪心分配，当通用（`ALL`）份排在受限份之前时，会先占走受限份唯一可用的
+  餐位，令“同样的两份合法餐”因来次不同而无法分别交餐。现改为**当前可选宴席最少者优先**
+  安置（受限份先占住唯一可用餐位，通用份再就其余餐位），来次不再影响结果；
+  100 张批量结果保持锁定（分份路线仍 35 张 / 70 份）。新增回归测试
+  `tests/test_shop_routes.py::TestIntakeOrderIndependence`。基线对照树保留在
+  Git 分支 `pilot-baseline`（标签 `baseline-2426`）与工作树 `/tmp/pilot-baseline-compare`。
+- **新增教学厨房子系统**：`meal_vouchers/recipe.py`（履历/补绑定/签署）、
+  `meal_vouchers/teaching.py`（教学台/试做/发课件裁决）、
+  `meal_vouchers/teaching_scenarios.py`（端到端编排 + 报告）与
+  `tests/test_teaching.py`（19 个用例）。详见第 9 节。
 
 ---
 
@@ -64,6 +84,13 @@
 | 混合老人/儿童份额各有合法需求、仅一台可拆券设备 | `data/acceptance_shift.json` 配置两桌需求与 `SPLIT-01(reissue_capacity=1)`；编排产出 交餐/换发/待补 |
 | 输入接受新捐款编号与自定义宴席 | 捐款/宴席全部来自 JSON 字典登记，代码不内置任何业务编号；测试用 `D-NEW-999/MATERNAL`、`D-CHILD-2026/CHILDREN`、`D-DIA/DIABETIC` 验证 |
 | 一百张券的标题问题 | `scripts/build_fixtures.py` 生成确定性 100 券信封；`scenarios.run_batch_100` + `cli batch` + `tests/test_batch.py` |
+| 复盘食谱：名册配方只代表承诺、候补桌未必领到餐 | 履历只取 `CharityShop.claims`（真实交餐）；`recipe.build_recipe_history`；候补 `ACC-3` 不入账 |
+| 餐端补绑定换发链上有效兑付、写清实际原料批与被替代成分 | 按来源旧号绑定 `IngredientBatch`，`supersedes` 记录被替代原批；换发子券与母券共享旧号 |
+| 按真实交餐份次签一份可作试课输入的记录 | `recipe.sign_trial_class_input`，份数=真实交餐份数，SHA-256 摘要可校验/防篡改 |
+| 教学台按本班承诺、讲师配方范围、独立试做名额生成第二日合成食谱与可查试做 | `TeachingDesk.make_synthetic_recipe`（三方交集）；`trial_report` 查名额（承诺不算耗用） |
+| 合格食谱把履历换成另一批替代料、固定教师权限时试做/发课件不同 | 试做可（试做即评估）；课件按“已复核”停发；见反事实 2 |
+| 合格履历、只缩减授课人许可，现场查课件是否已发 | `issue_lectureware / lectureware_query`；被缩减食段 `LICENSE_RESTRICTED`；见反事实 3 |
+| 甲班旧承诺已发、邻里班接受新版；只够复核一次；两条路线 | `teaching_scenarios._two_routes`；路线一（未选，整份复做新增许可）/ 路线二（选定，按独立食段局部放行）；甲班承诺均兑现 |
 
 ---
 
@@ -77,12 +104,16 @@
 │   ├── shop.py               # 公益店：宴席餐位、已领取簿、待补簿、换发记录、拆券设备
 │   ├── engine.py             # 可行性评估、分份试分配、ShiftRunner、100 券两条路线批量受理
 │   ├── scenarios.py         # 题面全部情景 + 验收班次 + 100 批量的端到端编排与报告
+│   ├── recipe.py             # 复盘食谱：真实交餐 -> 履历、补绑定原料批、签署试课输入
+│   ├── teaching.py           # 教学台：本班承诺/讲师范围/试做名额 -> 合成食谱/试做/发课件
+│   ├── teaching_scenarios.py # 教学厨房端到端编排、两条路线与反事实报告
 │   ├── reporting.py          # JSON / Markdown 报告渲染
-│   └── cli.py                # 命令行：demo / convert / batch / acceptance
-├── tests/                    # 32 个 unittest 用例（规则、路线、情景、批量、持久化）
+│   └── cli.py                # 命令行：demo / convert / batch / acceptance / lesson
+├── tests/                    # 53 个 unittest 用例（规则、路线、情景、批量、教学、持久化）
 ├── data/
 │   ├── old_vouchers_100.json # 100 旧券 + 4 捐款范围 + 50 确认 + 班次宴席餐位（确定性生成）
-│   └── acceptance_shift.json # 最终验收班次（新捐款/自定义宴席/唯一设备额度）
+│   ├── acceptance_shift.json # 最终验收班次（新捐款/自定义宴席/唯一设备额度）
+│   └── teaching_lesson.json  # 教学厨房：班级承诺/讲师许可/试做名额/原料批与替代绑定
 ├── scripts/build_fixtures.py # 重新生成 data/ 下两个夹具
 ├── output/                   # 运行产物：实录、总报告、验收报告、批量报告、各类台账 JSON
 ├── main.py                   # python3 main.py [demo|batch|acceptance|convert]
@@ -97,11 +128,11 @@
 ## 4. 快速开始
 
 ```bash
-# 1) 运行题面全流程（生成 output/ 下所有报告；内置 16 项核验全部 PASS，退出码 0）
+# 1) 运行题面全流程（生成 output/ 下所有报告；内置 24 项核验全部 PASS，退出码 0）
 python3 main.py demo
 # 等价：bash run_demo.sh
 
-# 2) 跑测试（32 个用例）
+# 2) 跑测试（53 个用例）
 bash run_tests.sh
 # 或：python3 -m unittest discover -s tests -t . -v
 # 若安装了 pytest：pytest -q
@@ -110,6 +141,7 @@ bash run_tests.sh
 python3 -m meal_vouchers.cli convert     --input data/old_vouchers_100.json
 python3 -m meal_vouchers.cli batch
 python3 -m meal_vouchers.cli acceptance
+python3 -m meal_vouchers.cli lesson      # 教学厨房：复盘食谱 -> 试课 -> 合成食谱/课件
 ```
 
 每次 `demo` 会重写 `output/`：
@@ -118,6 +150,8 @@ python3 -m meal_vouchers.cli acceptance
 - `demo_report.json`：结构化总报告与全部核验项；
 - `acceptance_report.json`：验收班次每一步的评估、结果、领取/待补/换发记录与店台账；
 - `batch_report.json`：50 张新券逐张的两条路线受理明细；
+- `teaching_report.json` / `teaching_transcript.md`：教学厨房链路（真实交餐履历、试课输入记录、
+  合成食谱、试做结果、课件按食段发放与停发、两条路线与名额查询）；
 - `conversion_*.json` / `shop_*.json`：转换登记簿与公益店已领取簿（可 `ConversionWindow.load_ledger` 重载）。
 
 ---
@@ -232,15 +266,18 @@ print(win.clerk_trace(nv.new_no))               # 店员来源核验
 
 ## 7. 测试覆盖
 
-`python3 -m unittest discover -s tests -t .`（32 用例，全部通过）：
+`python3 -m unittest discover -s tests -t .`（53 用例，全部通过）：
 
 - `tests/test_conversion.py`（12）：配对规则、跨持有人拒绝、旧号/确认防重、未知捐款、
   配对份数、自动配对与单数剩余、双视图隐私、新捐款/自定义宴席、登记簿重载防重；
-- `tests/test_shop_routes.py`（10）：整券交餐、用途不符/餐位不足不扣账、重复领取拦截、
-  餐位跨单不可复用、分份跨两宴、受限份不可串宴、设备额度 1/2、母券重复换发拒绝；
+- `tests/test_shop_routes.py`（12）：整券交餐、用途不符/餐位不足不扣账、重复领取拦截、
+  餐位跨单不可复用、分份跨两宴、受限份不可串宴、设备额度 1/2、母券重复换发拒绝、
+  **来次无关性回归**（通用份在前/在后都分别交餐）；
 - `tests/test_scenarios.py`（6）：三情形与路线二编排全核验、验收班次默认/文件配置/
   设备扩容、`run_demo` 端到端产物与关键词；
-- `tests/test_batch.py`（4）：100/50 夹具形状、锁定结果（35/33、70/66、来源唯一）、确定性、产物落盘。
+- `tests/test_batch.py`（4）：100/50 夹具形状、锁定结果（35/33、70/66、来源唯一）、确定性、产物落盘；
+- `tests/test_teaching.py`（19）：履历只取真实交餐、补绑定替代料、签署/篡改检测、
+  合格食谱全发、替代料试做可/课件停、缩减许可不发、名额真实耗用、端到端报告与产物。
 
 ---
 
@@ -253,3 +290,67 @@ print(win.clerk_trace(nv.new_no))               # 店员来源核验
 - 若要调整标题问题的答案，改 `scripts/build_fixtures.py` 中的持有人配对表或
   `data/...` 中的餐位，重新 `bash run_demo.sh` 即可；`tests/test_batch.py` 中锁定的
   35/33 等数字需按新结果同步。
+
+---
+
+## 9. 教学厨房：真实交餐复盘食谱 -> 试课输入 -> 合成食谱/试做/课件
+
+题目把“社区餐做复盘食谱、再给示范课做试课输入”的链路映射到同一套餐券内核上：
+
+| 教学厨房概念 | 对应实现 |
+| --- | --- |
+| 餐券名册里的配方（只代表承诺） | `NewVoucher` / `holder_view`；候补桌未必领到餐 |
+| 真实交餐 | 公益店 `CharityShop.claims`（`ClaimRecord`） |
+| 原料批 / 替代成分 | `recipe.IngredientBatch`（`supersedes` 指向被替代原批） |
+| 菜谱履历（只来自真实交餐） | `recipe.build_recipe_history`：逐条 `ClaimRecord` -> `PortionUse` |
+| 餐端补绑定 | 按**来源旧号**绑定实际原料批；换发子券与母券共享旧号，故换发链仍可归账 |
+| 可作试课输入的记录 | `recipe.sign_trial_class_input`（按真实交餐份次签署，SHA-256 摘要可校验） |
+| 本班承诺 / 讲师配方范围 / 独立试做名额 | `teaching.ClassCommitment` / `InstructorLicense` / `TeachingDesk` 名额 |
+| 第二天可发的合成食谱与可查试做结果 | `TeachingDesk.make_synthetic_recipe` -> `SyntheticRecipe` / `TrialResult` |
+| 课件按食段发放 | `TeachingDesk.issue_lectureware / lectureware_query`（发放点=实际课入口） |
+
+核心裁决规则：
+
+- **试做**：记录真实有效、三方食段有交集、本班名额未用尽即可试做；未复核的替代料
+  **可以试做**（试做即评估），试做成功**真实耗用**本班一个名额（`used == 试做条数`）。
+- **发课件**：逐食段需同时满足“在班级承诺内、实际原料批已复核、授课人课件许可覆盖”，
+  否则停发并给出原因码（`BATCH_UNREVIEWED` / `LICENSE_RESTRICTED` / `NOT_IN_COMMITMENT`）。
+- **反事实**（`data/teaching_lesson.json`，`cli lesson` 与 `demo` 均演练）：
+  1. **合格食谱**：全批已复核 -> 试做成功、全部课件可发；
+  2. **换用另一批替代料（教师权限固定）**：未复核替代料仍可试做，但老人软食/儿童营养餐
+     课件停发，只有通用杂粮饭课件可发——**试做与发课件结果不同**；
+  3. **合格履历、只缩减授课人许可**：食谱仍合格，被缩减的儿童营养餐课件现场查为“未发”；
+  4. **甲班旧承诺 vs 邻里班新版**：甲班旧菜谱承诺已发须始终兑现；开课前只够复核一次
+     （`B-ELDER-SUB-01`），儿童营养餐替代料 `B-CHILD-SUB-01` 有可核记录但未复核。
+     - 路线一（**未选，整份复做新增许可**）：只要还有未复核食段就不能新增整份许可；
+     - **路线二（选定，按真实独立食段局部放行）**：已复核的老人软食、通用杂粮饭新版课件
+       在实际课入口可领，儿童营养餐**停到复核完成**，余下以甲班原可教内容履约；
+       复核 `B-CHILD-SUB-01` 后儿童营养餐即恢复可领（有条件停发）。
+     - 两条路线的新版覆盖不同，但都兑现甲班原有承诺；真实耗用名额按班级可查
+       （`quota_query`，含 `quota / used / remaining / results`）。
+
+真实交餐来源是验收班次的已领取簿：4 份真实交餐（`OLD-A1/A2/B2/B1`）进入履历；
+候补的 `ACC-3`（`OLD-C1/C2`）只是名册承诺，从未领到餐，**不入任何履历**。这一区分
+由 `test_history_is_real_serving_only` 锁定。
+
+Python API 最小示例：
+
+```python
+from meal_vouchers import (BatchRegistry, IngredientBatch, build_recipe_history,
+                           sign_trial_class_input, TeachingDesk, ClassCommitment,
+                           InstructorLicense)
+
+reg = BatchRegistry().register(IngredientBatch("B1", "ELDER", "verified"))
+hist = build_recipe_history(shop.claims, reg, "PROD-1",
+                            component_by_old={"OLD-A1": "ELDER"},
+                            binding={"OLD-A1": "B1"})
+rec = sign_trial_class_input(hist, "CLASS-1")           # 按真实交餐份次签署
+
+desk = TeachingDesk()
+desk.register_class(ClassCommitment("CLASS-1", committed_segments=["ELDER"]))
+desk.register_instructor(InstructorLicense("I1", ["ELDER"], ["ELDER"]))
+desk.set_trial_quota("CLASS-1", 2)
+recipe = desk.make_synthetic_recipe(rec, "CLASS-1", "I1")  # 试做并耗用 1 名额
+for d in desk.issue_lectureware(recipe.recipe_id):
+    print(d["segment"], d["issued"], d["hold_reason"])
+```

@@ -4,7 +4,9 @@
 - data/old_vouchers_100.json：100 张旧券（10 个持有人各 10 张）、4 笔捐款批准范围、
   50 条两两兑换确认、公益店班次宴席与餐位；
 - data/acceptance_shift.json：最终验收班次配置（新捐款编号 D-CHILD-2026、
-  自定义宴席 CHILDREN、唯一可拆券设备 SPLIT-01 额度 1）。
+  自定义宴席 CHILDREN、唯一可拆券设备 SPLIT-01 额度 1）；
+- data/teaching_lesson.json：教学厨房配置（班级承诺、讲师许可、试做名额、
+  原料批与合格/替代绑定、开课前复核计划）。
 
 运行：python3 scripts/build_fixtures.py
 """
@@ -20,6 +22,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
 from meal_vouchers.scenarios import DEFAULT_ACCEPTANCE_CONFIG  # noqa: E402
+from meal_vouchers.teaching_scenarios import DEFAULT_TEACHING_LESSON  # noqa: E402
 
 DATA = os.path.join(ROOT, "data")
 CLOCK = "2026-12-02T12:00:00+08:00"
@@ -127,6 +130,11 @@ def main() -> None:
     with open(acc_path, "w", encoding="utf-8") as f:
         json.dump(DEFAULT_ACCEPTANCE_CONFIG, f, ensure_ascii=False, indent=2)
     print("wrote", acc_path)
+
+    lesson_path = os.path.join(DATA, "teaching_lesson.json")
+    with open(lesson_path, "w", encoding="utf-8") as f:
+        json.dump(DEFAULT_TEACHING_LESSON, f, ensure_ascii=False, indent=2)
+    print("wrote", lesson_path)
 
 
 if __name__ == "__main__":
